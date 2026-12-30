@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "id": "item_0001",
+    "genre": "京剧",
+    "title": "卖马头二段",
+    "artist": "谭鑫培",
+    "url": "./audio/%E4%BA%AC%E5%89%A7/01-%E5%8D%96%E9%A9%AC%E5%A4%B4%E4%BA%8C%E6%AE%B5%20-%20%E8%B0%AD%E9%91%AB%E5%9F%B9.mp3",
+    "mediaType": "audio"
+  },
+  {
+    "id": "item_0002",
+    "genre": "京剧",
+    "title": "洪羊洞",
+    "artist": "谭鑫培",
+    "url": "./audio/%E4%BA%AC%E5%89%A7/02-%E6%B4%AA%E7%BE%8A%E6%B4%9E%20-%20%E8%B0%AD%E9%91%AB%E5%9F%B9.mp3",
+    "mediaType": "audio"
+  },
+  {
+    "id": "item_0003",
+    "genre": "京剧",
+    "title": "战太平",
+    "artist": "谭鑫培",
+    "url": "./audio/%E4%BA%AC%E5%89%A7/03-%E6%88%98%E5%A4%AA%E5%B9%B3%20-%20%E8%B0%AD%E9%91%AB%E5%9F%B9.mp3",
+    "mediaType": "audio"
+  },
+  {
+    "id": "item_0004",
+    "genre": "京剧",
+    "title": "打渔杀家",
+    "artist": "谭鑫培",
+    "url": "./audio/%E4%BA%AC%E5%89%A7/04-%E6%89%93%E6%B8%94%E6%9D%80%E5%AE%B6%20-%20%E8%B0%AD%E9%91%AB%E5%9F%B9.mp3",
+    "mediaType": "audio"
+  },
+  {
+    "id": "item_0005",
+    "genre": "京剧",
+    "title": "桑园寄子",
+    "artist": "谭鑫培",
+    "url": "./audio/%E4%BA%AC%E5%89%A7/05-%E6%A1%91%E5%9B%AD%E5%AF%84%E5%AD%90%20-%20%E8%B0%AD%E9%91%AB%E5%9F%B9.mp3",
+    "mediaType": "audio"
+  },
+  {
+    "id": "item_0006",
+    "genre": "京剧",
+    "title": "捉放宿店",
+    "artist": "谭鑫培",
+    "url": "./audio/%E4%BA%AC%E5%89%A7/06-%E6%8D%89%E6%94%BE%E5%AE%BF%E5%BA%97%20-%20%E8%B0%AD%E9%91%AB%E5%9F%B9.mp3",
+    "mediaType": "audio"
+  },
+  {
+    "id": "item_0007",
+    "genre": "京剧",
+    "title": "托兆碰碑",
+    "artist": "谭鑫培",
+    "url": "./audio/%E4%BA%AC%E5%89%A7/07-%E6%89%98%E5%85%86%E7%A2%B0%E7%A2%91%20-%20%E8%B0%AD%E9%91%AB%E5%9F%B9.mp3",
+    "mediaType": "audio"
+  },
+  {
+    "id": "item_0008",
+    "genre": "京剧",
+    "title": "四郎探母",
+    "artist": "谭鑫培",
+    "url": "./audio/%E4%BA%AC%E5%89%A7/08-%E5%9B%9B%E9%83%8E%E6%8E%A2%E6%AF%8D%20-%20%E8%B0%AD%E9%91%AB%E5%9F%B9.mp3",
+    "mediaType": "audio"
+  },
+  {
+    "id": "item_0009",
+    "genre": "京剧",
+    "title": "乌盆记",
+    "artist": "谭鑫培",
+    "url": "./audio/%E4%BA%AC%E5%89%A7/09-%E4%B9%8C%E7%9B%86%E8%AE%B0%20-%20%E8%B0%AD%E9%91%AB%E5%9F%B9.mp3",
+    "mediaType": "audio"
+  }
+]
