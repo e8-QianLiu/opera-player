@@ -927,6 +927,7 @@
         const active = cat === activeValue;
         const btn = document.createElement('button');
         btn.type = 'button';
+        if (active) btn.dataset.active = '1';
         btn.className = active
           ? 'py-1.5 px-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-base font-bold shadow-sm transition active:scale-95 shrink-0'
           : 'py-1.5 px-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-base font-bold hover:border-[var(--primary)] transition active:scale-95 shrink-0';
@@ -944,7 +945,10 @@
         btn.onclick = () => {
           if (filterMode === 'genre') currentGenre = cat;
           else currentArtist = cat;
+          categoriesExpanded = false;
           renderGenres();
+          const activeBtn = genreGrid.querySelector('button[data-active="1"]');
+          if (activeBtn) activeBtn.scrollIntoView({ inline: 'center', block: 'nearest' });
           renderPlaylist();
         };
         genreGrid.appendChild(btn);
