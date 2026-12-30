@@ -71,8 +71,24 @@
       </div>
     </section>
 
-    <!-- 剧种大分类按钮 -->
-    <section aria-label="选择剧种">
+    <!-- 分类方式切换：按剧种 / 按名家 -->
+    <section aria-label="选择分类方式" class="space-y-3">
+      <div class="grid grid-cols-2 gap-3">
+        <button
+          id="modeGenreBtn"
+          type="button"
+          class="py-3.5 px-4 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xl font-bold shadow-sm transition active:scale-95"
+        >
+          🎭 按剧种
+        </button>
+        <button
+          id="modeArtistBtn"
+          type="button"
+          class="py-3.5 px-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-xl font-bold transition active:scale-95"
+        >
+          🎤 按名家
+        </button>
+      </div>
       <div id="genreGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
         <!-- 由 JS 渲染 -->
       </div>
@@ -269,7 +285,9 @@
     const STORAGE_KEY_LAST = 'opera_elder_last_v1';
 
     let items = loadItems();
+    let filterMode = 'genre'; // 'genre' | 'artist'
     let currentGenre = '全部';
+    let currentArtist = '全部名家';
     let currentId = null;
     let audioOnly = false;
     let activeMediaType = 'video'; // 'audio' | 'video'
@@ -279,6 +297,8 @@
     let wakeLockEnabled = false;
 
     // DOM
+    const modeGenreBtn = document.getElementById('modeGenreBtn');
+    const modeArtistBtn = document.getElementById('modeArtistBtn');
     const genreGrid = document.getElementById('genreGrid');
     const playlistContainer = document.getElementById('playlistContainer');
     const listHeading = document.getElementById('listHeading');
@@ -396,31 +416,93 @@
       } catch (e) {}
     }
 
+    function normalizeArtistNames(artistStr) {
+      if (!artistStr) return [];
+      const cleaned = artistStr.replace(/（示例条目）/g, '').trim();
+      if (!cleaned || cleaned === '本地文件' || cleaned === '自建片源') return [];
+      return cleaned.split(/[\/、,&，]/).map(s => s.trim()).filter(Boolean);
+    }
+
     function getGenres() {
       const set = new Set(['全部']);
       items.forEach(it => set.add(it.genre || '其他戏曲'));
       return Array.from(set);
     }
 
-    function getFilteredItems() {
-      if (currentGenre === '全部') return items;
-      return items.filter(it => it.genre === currentGenre);
+    function getArtists() {
+      const set = new Set(['全部名家']);
+      items.forEach(it => {
+        const names = normalizeArtistNames(it.artist);
+        if (names.length === 0) {
+          set.add('其他名家');
+        } else {
+          names.forEach(n => set.add(n));
+        }
+      });
+      return Array.from(set);
     }
 
+    function getFilteredItems() {
+      if (filterMode === 'genre') {
+        if (currentGenre === '全部') return items;
+        return items.filter(it => it.genre === currentGenre);
+      } else {
+        if (currentArtist === '全部名家') return items;
+        if (currentArtist === '其他名家') {
+          return items.filter(it => normalizeArtistNames(it.artist).length === 0);
+        }
+        return items.filter(it => normalizeArtistNames(it.artist).includes(currentArtist));
+      }
+    }
+
+    function updateFilterModeButtons() {
+      const activeCls = 'py-3.5 px-4 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xl font-bold shadow-sm transition active:scale-95';
+      const inactiveCls = 'py-3.5 px-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-xl font-bold transition active:scale-95';
+      modeGenreBtn.className = filterMode === 'genre' ? activeCls : inactiveCls;
+      modeArtistBtn.className = filterMode === 'artist' ? activeCls : inactiveCls;
+    }
+
+    modeGenreBtn.onclick = () => {
+      filterMode = 'genre';
+      updateFilterModeButtons();
+      renderGenres();
+      renderPlaylist();
+    };
+
+    modeArtistBtn.onclick = () => {
+      filterMode = 'artist';
+      updateFilterModeButtons();
+      renderGenres();
+      renderPlaylist();
+    };
+
     function renderGenres() {
-      const genres = getGenres();
+      updateFilterModeButtons();
+      const categories = filterMode === 'genre' ? getGenres() : getArtists();
+      const activeValue = filterMode === 'genre' ? currentGenre : currentArtist;
+
       genreGrid.innerHTML = '';
-      genres.forEach(g => {
-        const active = g === currentGenre;
+      categories.forEach(cat => {
+        const active = cat === activeValue;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = active
           ? 'py-4 px-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xl font-bold shadow-sm transition active:scale-95'
           : 'py-4 px-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-xl font-bold hover:border-[var(--primary)] transition active:scale-95';
-        const count = g === '全部' ? items.length : items.filter(i => i.genre === g).length;
-        btn.textContent = `${g} (${count})`;
+
+        let count = items.length;
+        if (filterMode === 'genre') {
+          count = cat === '全部' ? items.length : items.filter(i => i.genre === cat).length;
+        } else {
+          if (cat === '全部名家') count = items.length;
+          else if (cat === '其他名家') count = items.filter(i => normalizeArtistNames(i.artist).length === 0).length;
+          else count = items.filter(i => normalizeArtistNames(i.artist).includes(cat)).length;
+        }
+
+        btn.textContent = `${cat} (${count})`;
         btn.onclick = () => {
-          currentGenre = g;
+          if (filterMode === 'genre') currentGenre = cat;
+          else currentArtist = cat;
           renderGenres();
           renderPlaylist();
         };
@@ -430,7 +512,11 @@
 
     function renderPlaylist() {
       const list = getFilteredItems();
-      listHeading.textContent = currentGenre === '全部' ? '全部戏曲' : `${currentGenre}选段`;
+      if (filterMode === 'genre') {
+        listHeading.textContent = currentGenre === '全部' ? '全部戏曲' : `${currentGenre}选段`;
+      } else {
+        listHeading.textContent = currentArtist === '全部名家' ? '全部戏曲' : `${currentArtist} 选段`;
+      }
       listCount.textContent = `共 ${list.length} 段`;
       playlistContainer.innerHTML = '';
 
