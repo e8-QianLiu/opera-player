@@ -279,9 +279,51 @@
     .mode-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
-    }
-    .mode-bar.has-expand { grid-template-columns: 2fr 2fr 1.2fr;
       gap: 0.5rem;
+    }
+    .mode-bar.has-expand {
+      grid-template-columns: 2fr 2fr 1.2fr;
+    }
+    .flex-1 { flex: 1 1 0%; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .leading-relaxed { line-height: 1.625; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+    .underline { text-decoration: underline; }
+    .min-h-screen { min-height: 100vh; }
+    .antialiased { -webkit-font-smoothing: antialiased; }
+    .video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+      padding: 0.12rem 0.48rem;
+      border-radius: 0.42rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+      vertical-align: 0.08em;
+      background: rgba(168, 28, 28, 0.10);
+      color: var(--primary);
+      border: 1px solid rgba(168, 28, 28, 0.32);
+    }
+    @media (prefers-color-scheme: dark) {
+      .video-badge {
+        background: rgba(245, 158, 11, 0.18);
+        color: #fcd34d;
+        border-color: rgba(245, 158, 11, 0.45);
+      }
+    }
+    .video-badge-active {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: 1px solid rgba(253, 230, 138, 0.55);
     }
     #videoPlayer {
       max-height: 210px;
@@ -294,6 +336,7 @@
       .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
       .sm\:col-span-1 { grid-column: span 1 / span 1; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
       .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
       .category-grid-expanded { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -383,6 +426,7 @@
             <p id="nowArtist" class="text-base text-[var(--muted-foreground)] truncate mt-0.5"></p>
             <div class="flex flex-wrap items-center gap-1.5 mt-1">
               <span id="nowGenreBadge" style="flex:none;white-space:nowrap;width:fit-content" class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold">未选择</span>
+              <span id="nowVideoBadge" class="hidden video-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.2l4 2.4V7.8l-4 2.4V7a2 2 0 0 0-2-2H4z"/></svg>视频</span>
               <span id="resumeBadge" style="flex:none;white-space:nowrap;width:fit-content" class="hidden px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--primary)] text-xs font-semibold"></span>
             </div>
           </div>
@@ -531,6 +575,9 @@
           <label class="text-sm font-semibold">归类到：</label>
           <select id="importGenreSelect" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base">
             <option value="京剧">京剧</option>
+            <option value="昆曲">昆曲</option>
+            <option value="粤剧">粤剧</option>
+            <option value="苏州评弹">苏州评弹</option>
             <option value="越剧">越剧</option>
             <option value="黄梅戏">黄梅戏</option>
             <option value="豫剧">豫剧</option>
@@ -556,9 +603,12 @@
         <div class="grid grid-cols-2 gap-2">
           <input id="addArtist" type="text" placeholder="名家/剧团（选填）" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base" />
           <select id="addGenre" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base">
-            <option value="黄梅戏">黄梅戏</option>
             <option value="京剧">京剧</option>
+            <option value="昆曲">昆曲</option>
+            <option value="粤剧">粤剧</option>
+            <option value="苏州评弹">苏州评弹</option>
             <option value="越剧">越剧</option>
+            <option value="黄梅戏">黄梅戏</option>
             <option value="豫剧">豫剧</option>
             <option value="评剧">评剧</option>
             <option value="其他戏曲">其他戏曲</option>
@@ -620,6 +670,7 @@
     const audioPlayer = document.getElementById('audioPlayer');
     const videoHiddenBanner = document.getElementById('videoHiddenBanner');
     const nowGenreBadge = document.getElementById('nowGenreBadge');
+    const nowVideoBadge = document.getElementById('nowVideoBadge');
     const resumeBadge = document.getElementById('resumeBadge');
     const nowTitle = document.getElementById('nowTitle');
     const nowArtist = document.getElementById('nowArtist');
@@ -649,6 +700,13 @@
       if (item.mediaType === 'video') return false;
       const url = (item.url || '').toLowerCase().split('?')[0];
       return /\.(mp3|m4a|aac|ogg|wav|flac|opus)$/.test(url);
+    }
+
+    function createVideoBadge(isActive) {
+      const span = document.createElement('span');
+      span.className = isActive ? 'video-badge video-badge-active' : 'video-badge';
+      span.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.2l4 2.4V7.8l-4 2.4V7a2 2 0 0 0-2-2H4z"/></svg>视频';
+      return span;
     }
 
     function getActiveMedia() {
@@ -686,7 +744,7 @@
         navigator.mediaSession.metadata = new MediaMetadata({
           title: item.title,
           artist: item.artist || '梨园戏韵',
-          album: item.genre || '经典戏曲'
+          album: normalizeGenre(item.genre || '经典戏曲')
         });
         navigator.mediaSession.setActionHandler('play', () => getActiveMedia().play());
         navigator.mediaSession.setActionHandler('pause', () => getActiveMedia().pause());
@@ -703,12 +761,26 @@
       } catch (e) {}
     }
 
+    function normalizeGenre(genreStr) {
+      if (!genreStr) return '其他戏曲';
+      const cleaned = String(genreStr)
+        .replace(/[（(][^）)]*[）)]/g, '')
+        .replace(/(?:视频|音频|影像|录像|mp4|mp3)+$/gi, '')
+        .trim();
+      return cleaned || '其他戏曲';
+    }
+
     function loadItems() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_ITEMS);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map(it => ({
+              ...it,
+              genre: normalizeGenre(it.genre)
+            }));
+          }
         }
       } catch (e) {}
       return [...DEFAULT_ITEMS];
@@ -725,14 +797,19 @@
 
     function normalizeArtistNames(artistStr) {
       if (!artistStr) return [];
-      const cleaned = artistStr.replace(/（示例条目）/g, '').trim();
+      const cleaned = String(artistStr)
+        .replace(/[（(][^）)]*[）)]/g, '')
+        .trim();
       if (!cleaned || cleaned === '本地文件' || cleaned === '自建片源') return [];
-      return cleaned.split(/[\/、,&，]/).map(s => s.trim()).filter(Boolean);
+      return cleaned
+        .split(/[\/、,&，]/)
+        .map(s => s.replace(/(?:视频|音频|影像|录像)+$/gi, '').trim())
+        .filter(Boolean);
     }
 
     function getGenres() {
       const set = new Set(['全部']);
-      items.forEach(it => set.add(it.genre || '其他戏曲'));
+      items.forEach(it => set.add(normalizeGenre(it.genre)));
       return Array.from(set);
     }
 
@@ -752,7 +829,7 @@
     function getFilteredItems() {
       if (filterMode === 'genre') {
         if (currentGenre === '全部') return items;
-        return items.filter(it => it.genre === currentGenre);
+        return items.filter(it => normalizeGenre(it.genre) === currentGenre);
       } else {
         if (currentArtist === '全部名家') return items;
         if (currentArtist === '其他名家') {
@@ -780,6 +857,7 @@
 
     modeGenreBtn.onclick = () => {
       filterMode = 'genre';
+      categoriesExpanded = false;
       updateFilterModeButtons();
       renderGenres();
       renderPlaylist();
@@ -787,6 +865,7 @@
 
     modeArtistBtn.onclick = () => {
       filterMode = 'artist';
+      categoriesExpanded = false;
       updateFilterModeButtons();
       renderGenres();
       renderPlaylist();
@@ -801,6 +880,11 @@
     function renderGenres() {
       updateFilterModeButtons();
       const categories = filterMode === 'genre' ? getGenres() : getArtists();
+      if (filterMode === 'genre' && !categories.includes(currentGenre)) {
+        currentGenre = '全部';
+      } else if (filterMode === 'artist' && !categories.includes(currentArtist)) {
+        currentArtist = '全部名家';
+      }
       const activeValue = filterMode === 'genre' ? currentGenre : currentArtist;
 
       genreGrid.innerHTML = '';
@@ -814,7 +898,7 @@
 
         let count = items.length;
         if (filterMode === 'genre') {
-          count = cat === '全部' ? items.length : items.filter(i => i.genre === cat).length;
+          count = cat === '全部' ? items.length : items.filter(i => normalizeGenre(i.genre) === cat).length;
         } else {
           if (cat === '全部名家') count = items.length;
           else if (cat === '其他名家') count = items.filter(i => normalizeArtistNames(i.artist).length === 0).length;
@@ -831,6 +915,7 @@
         genreGrid.appendChild(btn);
       });
       updateExpandVisibility();
+      requestAnimationFrame(updateExpandVisibility);
     }
 
     function renderPlaylist() {
@@ -850,6 +935,7 @@
 
       list.forEach((item, idx) => {
         const isPlaying = item.id === currentId;
+        const isVideo = Boolean(item.url) && !isAudioItem(item);
         const card = document.createElement('button');
         card.type = 'button';
         card.className = isPlaying
@@ -861,12 +947,18 @@
 
         const titleEl = document.createElement('div');
         titleEl.className = 'text-xl font-bold leading-snug break-words';
-        titleEl.textContent = `${idx + 1}. ${item.title}`;
+        titleEl.appendChild(document.createTextNode(`${idx + 1}. ${item.title}`));
+        if (isVideo) {
+          const badge = createVideoBadge(isPlaying);
+          badge.style.marginLeft = '0.45rem';
+          titleEl.appendChild(badge);
+        }
 
         const metaEl = document.createElement('div');
         metaEl.className = isPlaying ? 'text-base opacity-90 mt-1' : 'text-base text-[var(--muted-foreground)] mt-1';
-        const typeTag = item.url ? (isAudioItem(item) ? '纯音频·可息屏' : '视频') : '';
-        metaEl.textContent = [item.genre, item.artist, typeTag].filter(Boolean).join(' · ');
+        const genreLabel = normalizeGenre(item.genre);
+        const typeTag = item.url ? (isVideo ? '' : '纯音频·可息屏') : '';
+        metaEl.textContent = [genreLabel, item.artist, typeTag].filter(Boolean).join(' · ');
 
         left.appendChild(titleEl);
         left.appendChild(metaEl);
@@ -911,7 +1003,7 @@
       if (!item) return;
 
       currentId = id;
-      nowGenreBadge.textContent = item.genre || '戏曲';
+      nowGenreBadge.textContent = normalizeGenre(item.genre || '戏曲');
       nowTitle.textContent = item.title;
       nowArtist.textContent = item.artist || '';
       renderPlaylist();
@@ -921,6 +1013,7 @@
         stopUnusedMedia('video');
         activeMediaType = 'none';
         updateMediaDisplay();
+        nowVideoBadge.classList.add('hidden');
         resumeBadge.classList.add('hidden');
         playPauseBtn.textContent = '▶ 播放';
         showNotice('这是示例条目，暂无内置片源。请点击右上角「⚙️ 家属添戏」，选择手机/电脑里的本地 MP4/MP3 戏曲文件，即可直接播放！');
@@ -929,6 +1022,7 @@
 
       showNotice('');
       activeMediaType = isAudioItem(item) ? 'audio' : 'video';
+      nowVideoBadge.classList.toggle('hidden', activeMediaType !== 'video');
       stopUnusedMedia(activeMediaType);
       updateMediaDisplay();
       updateMediaSession(item);
@@ -1239,7 +1333,7 @@
     function normalizeRemoteList(remoteItems) {
       return remoteItems.map((it, idx) => ({
         id: it.id || `remote_${idx}`,
-        genre: it.genre || '京剧',
+        genre: normalizeGenre(it.genre || '京剧'),
         title: it.title || '未命名戏曲',
         artist: it.artist || '',
         url: it.url || '',
