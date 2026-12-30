@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>戏曲大字版 · 极简看戏听戏</title>
+  <title>梨园戏韵 · 经典戏曲</title>
   <style>
     :root {
       --background: #f7f1e5;
@@ -211,24 +211,22 @@
       box-shadow: 0 10px 28px -8px rgba(45, 20, 10, 0.22);
     }
 
-    .disc-badge {
-      width: 3rem;
-      height: 3rem;
+    .lianpu-badge {
+      width: 3.1rem;
+      height: 3.1rem;
       border-radius: 9999px;
-      background: radial-gradient(circle at center, #fde68a 0%, #fde68a 22%, #291d18 24%, #1a120e 60%, #443127 100%);
+      background: #fff9ec;
       border: 2px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 3px 10px rgba(168, 28, 28, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .disc-badge.playing {
-      animation: spinSlow 6s linear infinite;
-    }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    .lianpu-badge.playing {
+      box-shadow: 0 0 0 3px rgba(194, 130, 10, 0.28), 0 4px 12px rgba(168, 28, 28, 0.24);
+      transform: scale(1.04);
     }
 
     .btn-play-main {
@@ -293,17 +291,35 @@
       🎉 发现新戏曲，点我立即更新
     </button>
 
-    <!-- 顶部栏：梨园主题大标题 + 刷新 + 家属添戏 -->
+    <!-- 顶部栏：梨园戏韵 + 刷新 + 添戏 -->
     <header class="opera-header flex items-center justify-between gap-2">
-      <div class="min-w-0">
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">🎭 梨园听戏 · 大字版</h1>
-        <p class="opera-subtitle">名家经典 · 息屏连播 · 记住上次进度</p>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="lianpu-badge" style="width: 2.5rem; height: 2.5rem;" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 20C16 12 23 8 32 8C41 8 48 12 48 20V33C48 45 41 55 32 57C23 55 16 45 16 33V20Z" fill="#FFFDF8" stroke="#8B1515" stroke-width="2.5"/>
+            <path d="M22 14C25 10 39 10 42 14L39 19C36 16 28 16 25 19L22 14Z" fill="#C2820A"/>
+            <path d="M32 18L35 23L32 27L29 23L32 18Z" fill="#B42318"/>
+            <path d="M20 24C24 21 28 22 30 26C27 27 23 27 20 24Z" fill="#1F1712"/>
+            <path d="M44 24C40 21 36 22 34 26C37 27 41 27 44 24Z" fill="#1F1712"/>
+            <path d="M19 29C22 28 26 29 29 31C26 34 21 34 19 29Z" fill="#B42318"/>
+            <path d="M45 29C42 28 38 29 35 31C38 34 43 34 45 29Z" fill="#B42318"/>
+            <circle cx="24" cy="30" r="1.8" fill="#1F1712"/>
+            <circle cx="40" cy="30" r="1.8" fill="#1F1712"/>
+            <path d="M20 35C22 39 26 43 29 44" stroke="#B42318" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M44 35C42 39 38 43 35 44" stroke="#B42318" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M27 47C29 49 35 49 37 47" stroke="#8B1515" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-wide truncate">梨园戏韵</h1>
+          <p class="opera-subtitle truncate" style="font-size: 0.85rem;">名家经典 · 息屏连播</p>
+        </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button
           id="refreshBtn"
           type="button"
-          class="header-glass-btn text-base transition"
+          class="header-glass-btn text-sm transition"
           title="检查新戏曲"
         >
           🔄 刷新
@@ -319,27 +335,27 @@
       </div>
     </header>
 
-    <!-- 分类方式切换：按剧种 / 按名家 / 展开收起 -->
+    <!-- 分类方式切换：紧凑胶囊条 -->
     <section aria-label="选择分类方式" class="space-y-2">
       <div class="mode-bar">
         <button
           id="modeGenreBtn"
           type="button"
-          class="py-3 px-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-lg font-bold shadow-sm transition active:scale-95"
+          class="py-2 px-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-base font-bold shadow-sm transition active:scale-95"
         >
           🎭 按剧种
         </button>
         <button
           id="modeArtistBtn"
           type="button"
-          class="py-3 px-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-lg font-bold transition active:scale-95"
+          class="py-2 px-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-base font-bold transition active:scale-95"
         >
           🎤 按名家
         </button>
         <button
           id="toggleExpandBtn"
           type="button"
-          class="py-3 px-2 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-base font-bold transition active:scale-95"
+          class="py-2 px-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-sm font-bold transition active:scale-95"
         >
           展开 ▾
         </button>
@@ -351,19 +367,34 @@
 
     <!-- 正在播放区（滚动找戏时固定在顶部可视范围内） -->
     <section id="playerSection" class="sticky-player bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-      <div class="flex items-center gap-3">
-        <div id="discBadge" class="disc-badge" aria-hidden="true">
-          <span style="font-size: 0.95rem;">🎵</span>
-        </div>
-        <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="nowGenreBadge" class="inline-block px-3 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-sm font-semibold">
-              未选择
-            </span>
-            <span id="resumeBadge" class="hidden inline-block px-3 py-1 rounded-lg bg-[var(--secondary)] text-[var(--primary)] text-sm font-semibold"></span>
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div id="discBadge" class="lianpu-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 20C16 12 23 8 32 8C41 8 48 12 48 20V33C48 45 41 55 32 57C23 55 16 45 16 33V20Z" fill="#FFFDF8" stroke="#8B1515" stroke-width="2.5"/>
+              <path d="M22 14C25 10 39 10 42 14L39 19C36 16 28 16 25 19L22 14Z" fill="#C2820A"/>
+              <path d="M32 18L35 23L32 27L29 23L32 18Z" fill="#B42318"/>
+              <path d="M20 24C24 21 28 22 30 26C27 27 23 27 20 24Z" fill="#1F1712"/>
+              <path d="M44 24C40 21 36 22 34 26C37 27 41 27 44 24Z" fill="#1F1712"/>
+              <path d="M19 29C22 28 26 29 29 31C26 34 21 34 19 29Z" fill="#B42318"/>
+              <path d="M45 29C42 28 38 29 35 31C38 34 43 34 45 29Z" fill="#B42318"/>
+              <circle cx="24" cy="30" r="1.8" fill="#1F1712"/>
+              <circle cx="40" cy="30" r="1.8" fill="#1F1712"/>
+              <path d="M20 35C22 39 26 43 29 44" stroke="#B42318" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M44 35C42 39 38 43 35 44" stroke="#B42318" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M27 47C29 49 35 49 37 47" stroke="#8B1515" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
           </div>
-          <h2 id="nowTitle" class="text-xl font-bold mt-1 leading-snug truncate">请点下方戏曲开始播放</h2>
-          <p id="nowArtist" class="text-base text-[var(--muted-foreground)] truncate"></p>
+          <div class="min-w-0 flex-1">
+            <h2 id="nowTitle" class="text-xl font-bold leading-snug truncate">请点下方戏曲开始播放</h2>
+            <p id="nowArtist" class="text-base text-[var(--muted-foreground)] truncate mt-0.5"></p>
+          </div>
+        </div>
+        <div class="flex flex-col items-end gap-1 shrink-0">
+          <span id="nowGenreBadge" class="inline-block px-3 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-sm font-semibold">
+            未选择
+          </span>
+          <span id="resumeBadge" class="hidden inline-block px-2.5 py-0.5 rounded-lg bg-[var(--secondary)] text-[var(--primary)] text-sm font-semibold"></span>
         </div>
       </div>
 
@@ -411,7 +442,7 @@
         </button>
       </div>
 
-      <!-- 常用辅助按钮：快退/快进/只听声音(仅视频显示)/定时/常亮 -->
+      <!-- 常用辅助按钮：快退/快进/只听声音(仅视频显示)/定时/屏幕常亮 -->
       <div class="flex flex-wrap gap-2">
         <button
           id="rewindBtn"
@@ -446,7 +477,7 @@
           type="button"
           class="py-2 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-base font-semibold active:scale-95 transition"
         >
-          💡 常亮: 关
+          💡 屏幕常亮: 关
         </button>
       </div>
 
@@ -639,7 +670,7 @@
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: item.title,
-          artist: item.artist || '戏曲大字版',
+          artist: item.artist || '梨园戏韵',
           album: item.genre || '经典戏曲'
         });
         navigator.mediaSession.setActionHandler('play', () => getActiveMedia().play());
@@ -717,8 +748,8 @@
     }
 
     function updateFilterModeButtons() {
-      const activeCls = 'py-3 px-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-lg font-bold shadow-sm transition active:scale-95';
-      const inactiveCls = 'py-3 px-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-lg font-bold transition active:scale-95';
+      const activeCls = 'py-2 px-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-base font-bold shadow-sm transition active:scale-95';
+      const inactiveCls = 'py-2 px-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-base font-bold transition active:scale-95';
       modeGenreBtn.className = filterMode === 'genre' ? activeCls : inactiveCls;
       modeArtistBtn.className = filterMode === 'artist' ? activeCls : inactiveCls;
       toggleExpandBtn.textContent = categoriesExpanded ? '收起 ▴' : '展开 ▾';
@@ -756,8 +787,8 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = active
-          ? 'py-2.5 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-lg font-bold shadow-sm transition active:scale-95 shrink-0'
-          : 'py-2.5 px-4 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-lg font-bold hover:border-[var(--primary)] transition active:scale-95 shrink-0';
+          ? 'py-1.5 px-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-base font-bold shadow-sm transition active:scale-95 shrink-0'
+          : 'py-1.5 px-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-base font-bold hover:border-[var(--primary)] transition active:scale-95 shrink-0';
 
         let count = items.length;
         if (filterMode === 'genre') {
@@ -1042,7 +1073,7 @@
         wakeLock = await navigator.wakeLock.request('screen');
         wakeLock.addEventListener('release', () => {
           if (!wakeLockEnabled) {
-            wakeLockBtn.textContent = '💡 常亮: 关';
+            wakeLockBtn.textContent = '💡 屏幕常亮: 关';
           }
         });
         return true;
@@ -1058,13 +1089,13 @@
           await wakeLock.release();
           wakeLock = null;
         }
-        wakeLockBtn.textContent = '💡 常亮: 关';
+        wakeLockBtn.textContent = '💡 屏幕常亮: 关';
         wakeLockBtn.classList.remove('border-[var(--primary)]', 'text-[var(--primary)]');
       } else {
         const ok = await requestWakeLock();
         if (ok) {
           wakeLockEnabled = true;
-          wakeLockBtn.textContent = '💡 常亮: 开';
+          wakeLockBtn.textContent = '💡 屏幕常亮: 开';
           wakeLockBtn.classList.add('border-[var(--primary)]', 'text-[var(--primary)]');
         }
       }
