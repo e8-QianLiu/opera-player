@@ -195,20 +195,35 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
   <div class="max-w-2xl mx-auto px-4 py-4 pb-12 space-y-5">
 
-    <!-- 顶部栏：大标题 + 防误触家属设置按钮 -->
-    <header class="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
-      <div>
+    <!-- 下拉刷新提示条 -->
+    <div id="pullIndicator" class="hidden text-center py-2 px-4 rounded-xl bg-[var(--secondary)] text-[var(--foreground)] text-base font-bold border border-[var(--border)]">
+      ↓ 下拉刷新戏单
+    </div>
+
+    <!-- 顶部栏：大标题 + 刷新 + 家属添戏 -->
+    <header class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+      <div class="min-w-0">
         <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">戏曲大字版</h1>
         <p class="text-base text-[var(--muted-foreground)] mt-0.5">点一下就能看 · 播完自动下一段</p>
       </div>
-      <button
-        id="openAdminBtn"
-        type="button"
-        class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0"
-        title="家属管理：添加本地戏曲或链接"
-      >
-        ⚙️ 家属添戏
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="refreshBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-base font-bold text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition"
+          title="拉取最新戏曲片单"
+        >
+          🔄 刷新
+        </button>
+        <button
+          id="openAdminBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+          title="家属管理：添加本地戏曲或链接"
+        >
+          ⚙️ 添戏
+        </button>
+      </div>
     </header>
 
     <!-- 分类方式切换：按剧种 / 按名家 / 展开收起 -->
@@ -1047,14 +1062,42 @@
       adminModal.classList.add('hidden');
     };
 
-    async function loadRemotePlaylist() {
+    const refreshBtn = document.getElementById('refreshBtn');
+    const pullIndicator = document.getElementById('pullIndicator');
+    let pullHideTimer = null;
+
+    function showPullMessage(text, autoHideMs = 0) {
+      if (pullHideTimer) {
+        clearTimeout(pullHideTimer);
+        pullHideTimer = null;
+      }
+      pullIndicator.textContent = text;
+      pullIndicator.classList.remove('hidden');
+      if (autoHideMs > 0) {
+        pullHideTimer = setTimeout(() => {
+          pullIndicator.classList.add('hidden');
+        }, autoHideMs);
+      }
+    }
+
+    async function loadRemotePlaylist(manual = false) {
+      if (manual) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = '⏳ 刷新中';
+        showPullMessage('⏳ 正在拉取最新戏单...');
+      }
       try {
         const res = await fetch(`./playlist.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) return;
+        if (!res.ok) {
+          if (manual) showPullMessage('⚠️ 暂未检测到远程片单', 2500);
+          return;
+        }
         const remoteItems = await res.json();
-        if (!Array.isArray(remoteItems) || remoteItems.length === 0) return;
+        if (!Array.isArray(remoteItems) || remoteItems.length === 0) {
+          if (manual) showPullMessage('✅ 当前已是最新戏单', 2500);
+          return;
+        }
 
-        // 合并远程片单与本地手动添加的链接（去重），并去掉占位示例
         const localManual = items.filter(i => !i.isDemo && !i.isRemote);
         const normalizedRemote = remoteItems.map((it, idx) => ({
           id: it.id || `remote_${idx}`,
@@ -1075,20 +1118,64 @@
           renderGenres();
           renderPlaylist();
           const activeMedia = getActiveMedia();
-          if (!activeMedia || activeMedia.paused) {
+          if (!currentId || ((!activeMedia || activeMedia.paused) && !items.some(i => i.id === currentId))) {
             selectInitialItem();
+          }
+          if (manual) {
+            showPullMessage(`✅ 已更新到最新戏单（共 ${items.length} 段）`, 2500);
           }
         }
       } catch (e) {
-        // 本地直接打开或无 playlist.json 时静默跳过
+        if (manual) {
+          showPullMessage('⚠️ 网络较慢，已保留当前戏单', 2500);
+        }
+      } finally {
+        if (manual) {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = '🔄 刷新';
+        }
       }
     }
+
+    refreshBtn.onclick = () => loadRemotePlaylist(true);
+
+    // 手机端顶部下拉刷新
+    let pullStartY = null;
+    let pullDeltaY = 0;
+    document.addEventListener('touchstart', (e) => {
+      if (window.scrollY <= 2 && e.touches.length === 1) {
+        pullStartY = e.touches[0].clientY;
+        pullDeltaY = 0;
+      } else {
+        pullStartY = null;
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if (pullStartY === null || window.scrollY > 2) return;
+      pullDeltaY = e.touches[0].clientY - pullStartY;
+      if (pullDeltaY > 25) {
+        showPullMessage(pullDeltaY >= 70 ? '↻ 松手立即刷新戏单' : '↓ 继续下拉刷新戏单');
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchend', () => {
+      if (pullStartY === null) return;
+      const shouldRefresh = pullDeltaY >= 70;
+      pullStartY = null;
+      pullDeltaY = 0;
+      if (shouldRefresh) {
+        loadRemotePlaylist(true);
+      } else if (!refreshBtn.disabled) {
+        pullIndicator.classList.add('hidden');
+      }
+    });
 
     // 初始化
     renderGenres();
     renderPlaylist();
     selectInitialItem();
-    loadRemotePlaylist();
+    loadRemotePlaylist(false);
   </script>
 </body>
 </html>
