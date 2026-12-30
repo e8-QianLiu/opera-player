@@ -247,6 +247,29 @@
       box-shadow: 0 0 0 3px rgba(194, 130, 10, 0.28), 0 4px 12px rgba(168, 28, 28, 0.24);
       transform: scale(1.04);
     }
+    .vinyl-disc {
+      width: 3.25rem;
+      height: 3.25rem;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 30%, #3a3532 0%, #171412 58%, #0a0908 100%);
+      border: 2px solid rgba(194, 130, 10, 0.65);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .vinyl-disc.playing {
+      animation: vinyl-spin 6s linear infinite;
+      box-shadow: 0 0 0 3px rgba(194, 130, 10, 0.28), 0 4px 14px rgba(168, 28, 28, 0.26);
+    }
+    @keyframes vinyl-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
 
     .btn-play-main {
       background: linear-gradient(180deg, #c82323 0%, #9b1616 100%);
@@ -419,7 +442,19 @@
     <section id="playerSection" class="sticky-player bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0 flex-1">
-          <div id="discBadge" class="lianpu-badge" aria-hidden="true"><img src="logo.jpg" alt="">
+          <div id="discBadge" class="vinyl-disc" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="30" fill="#181513"/>
+              <circle cx="32" cy="32" r="26" stroke="#36302c" stroke-width="0.9"/>
+              <circle cx="32" cy="32" r="22.5" stroke="#2c2724" stroke-width="0.8"/>
+              <circle cx="32" cy="32" r="19" stroke="#3a332f" stroke-width="0.9"/>
+              <circle cx="32" cy="32" r="15.5" stroke="#2a2522" stroke-width="0.8"/>
+              <path d="M12 16 A26 26 0 0 1 26 7" stroke="rgba(255,255,255,0.16)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M38 57 A26 26 0 0 0 52 48" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="32" cy="32" r="11.5" fill="#a81c1c" stroke="#d99b26" stroke-width="1.4"/>
+              <circle cx="32" cy="32" r="8.2" stroke="rgba(253,230,138,0.45)" stroke-width="0.7"/>
+              <circle cx="32" cy="32" r="2.6" fill="#fffaf0" stroke="#181513" stroke-width="0.8"/>
+            </svg>
           </div>
           <div class="min-w-0 flex-1">
             <h2 id="nowTitle" class="text-xl font-bold leading-snug truncate">请点下方戏曲开始播放</h2>
