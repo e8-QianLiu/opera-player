@@ -35,7 +35,14 @@
 | 京剧 | 忠臣不怕死 | 孙菊仙 | 1905 | Victor C54719 | CC BY-NC-ND 4.0 | 2774 KB | [archive.org/details/SunJuxianzhongchenbupasis1905VictorRecordC54719B10inch](https://archive.org/details/SunJuxianzhongchenbupasis1905VictorRecordC54719B10inch) |
 | 京剧 | 四郎探母·坐宫 七段 | 王玉蓉、管绍华 | 1930年代 | M5418-2 | CC BY-NC-ND 4.0 | 2610 KB | [archive.org/details/m-5404-23](https://archive.org/details/m-5404-23) |
 | 昆曲 | 牡丹亭·叫画 | 俞振飞 | 1929 | 开明唱片 54028-B | 早期出版物（公有领域时期） | 3239 KB | [archive.org/details/192954028B](https://archive.org/details/192954028B) |
+| 粤剧 | 血染海棠红 | 任剑辉 | 1950 | G.S.C. 522 | 早期出版物（公有领域时期） | 3459 KB | [archive.org/details/g.-s.-c.-522-a.-0](https://archive.org/details/g.-s.-c.-522-a.-0) |
+| 粤剧 | 柴米夫妻 | 白驹荣、肖丽章 | 1950 | GS-25 | 早期出版物（公有领域时期） | 3054 KB | [archive.org/details/gs-25-b.-0](https://archive.org/details/gs-25-b.-0) |
+| 粤剧 | 白杨塚下一凡僧 | 何非凡、邓碧云 | 1950 | KW9-D | 早期出版物（公有领域时期） | 3003 KB | [archive.org/details/kw-9-d.-0](https://archive.org/details/kw-9-d.-0) |
+| 苏州评弹 | 珍珠塔·方卿初到襄阳 | 沈俭安、薛筱卿 | 1931 | 高亭唱片 A233734a | 早期出版物（公有领域时期） | 2592 KB | [archive.org/details/Teb7641931A233734a](https://archive.org/details/Teb7641931A233734a) |
 | 苏州评弹 | 珍珠塔·后哭塔 | 魏钰卿 | 1929 | 开明唱片 | CC0 1.0 | 2963 KB | [archive.org/details/pihuangke_gmail_1929](https://archive.org/details/pihuangke_gmail_1929) |
+| 苏州评弹 | 珍珠塔·见娘 | 沈俭安、薛筱卿 | 1930 | 胜利唱片 54314-A | 早期出版物（公有领域时期） | 3253 KB | [archive.org/details/193054314A](https://archive.org/details/193054314A) |
+| 苏州评弹 | 珍珠塔·婆媳相会 | 杨月槎、杨星槎 | 1930 | BEKA B34924-III | CC BY-NC-ND 4.0 | 3152 KB | [archive.org/details/1930BEKARECORDB34924III](https://archive.org/details/1930BEKARECORDB34924III) |
+| 越剧 | 梁祝哀史·梁山伯的回忆 | 范瑞娟 | 1951 | 51218-A | CC BY-NC-ND 4.0 | 2365 KB | [archive.org/details/51218-a](https://archive.org/details/51218-a) |
 
 ## 补充说明
 
@@ -50,6 +57,6 @@
 - **玉堂春·二段 - 荀慧生**：荀慧生「荀派」代表剧目
 - **战太平 - 余叔岩**：余叔岩「余派」代表作（与谭鑫培老唱片同剧不同唱法）
 
-合计 18 段唱段，总体积约 53 MB。
+合计 25 段唱段，总体积约 73 MB。
 
 本清单由 `scripts/` 中的采集脚本自动核对生成，随每次更新片单同步刷新。
