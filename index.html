@@ -6,35 +6,47 @@
   <title>戏曲大字版 · 极简看戏听戏</title>
   <style>
     :root {
-      --background: #faf8f5;
-      --foreground: #1c1917;
-      --card: #ffffff;
-      --border: #d6d3d1;
-      --primary: #b91c1c;
+      --background: #f7f1e5;
+      --foreground: #1f1712;
+      --card: #fffdf8;
+      --border: #e3d6c1;
+      --primary: #a81c1c;
       --primary-foreground: #ffffff;
-      --secondary: #f5f0e6;
-      --secondary-foreground: #1c1917;
-      --muted-foreground: #57534e;
+      --secondary: #f3ead8;
+      --secondary-foreground: #2b1f16;
+      --muted-foreground: #6b5b4d;
+      --gold: #c2820a;
+      --gold-bg: #fef3c7;
       --error: #dc2626;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --background: #141210;
-        --foreground: #fafaf9;
-        --card: #1f1c18;
-        --border: #3f3a34;
-        --primary: #dc2626;
+        --background: #14100d;
+        --foreground: #faf5ed;
+        --card: #1f1915;
+        --border: #3d3229;
+        --primary: #c92a2a;
         --primary-foreground: #ffffff;
-        --secondary: #292520;
-        --secondary-foreground: #fafaf9;
-        --muted-foreground: #a8a29e;
+        --secondary: #2b221c;
+        --secondary-foreground: #faf5ed;
+        --muted-foreground: #b5a695;
+        --gold: #f59e0b;
+        --gold-bg: #3b2a10;
         --error: #f87171;
       }
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; padding: 0; background: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      background-image: radial-gradient(circle at top center, rgba(168, 28, 28, 0.06) 0%, transparent 45%);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
     h1, h2, h3, p { margin: 0; }
     button, input, select { font: inherit; color: inherit; }
     button { border: 0; background: none; cursor: pointer; }
@@ -62,7 +74,7 @@
     .space-y-2 > * + * { margin-top: 0.5rem; }
     .space-y-3 > * + * { margin-top: 0.75rem; }
     .space-y-4 > * + * { margin-top: 1rem; }
-    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-5 > * + * { margin-top: 1.15rem; }
 
     .max-w-2xl { max-width: 42rem; }
     .max-w-lg { max-width: 32rem; }
@@ -71,6 +83,7 @@
     .mx-auto { margin-left: auto; margin-right: auto; }
     .aspect-video { aspect-ratio: 16 / 9; }
 
+    .p-2 { padding: 0.5rem; }
     .p-3 { padding: 0.75rem; }
     .p-4 { padding: 1rem; }
     .p-5 { padding: 1.25rem; }
@@ -102,7 +115,7 @@
     .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
     .font-bold { font-weight: 700; }
     .font-semibold { font-weight: 600; }
-    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wide { letter-spacing: 0.04em; }
     .leading-snug { line-height: 1.375; }
     .text-center { text-align: center; }
     .text-left { text-align: left; }
@@ -111,12 +124,12 @@
 
     .rounded-lg { border-radius: 0.5rem; }
     .rounded-xl { border-radius: 0.75rem; }
-    .rounded-2xl { border-radius: 1rem; }
+    .rounded-2xl { border-radius: 1.1rem; }
     .border { border: 1px solid var(--border); }
     .border-2 { border: 2px solid var(--border); }
     .border-b { border-bottom: 1px solid var(--border); }
     .border-t { border-top: 1px solid var(--border); }
-    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.06); }
+    .shadow-sm { box-shadow: 0 2px 6px rgba(60, 30, 10, 0.06); }
 
     .bg-\[var\(--background\)\] { background-color: var(--background); }
     .bg-\[var\(--card\)\] { background-color: var(--card); }
@@ -150,12 +163,87 @@
     .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
     .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
 
+    /* 梨园戏韵专属视觉样式 */
+    .opera-header {
+      background: linear-gradient(135deg, #8b1515 0%, #b42318 55%, #7c1313 100%);
+      color: #fffaf0;
+      border-radius: 1.25rem;
+      padding: 1rem 1.15rem;
+      box-shadow: 0 8px 20px -6px rgba(139, 21, 21, 0.35);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .opera-subtitle {
+      color: #fde68a;
+      font-size: 0.95rem;
+      margin-top: 0.2rem;
+    }
+    .header-glass-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      color: #fffaf0;
+      border-radius: 0.85rem;
+      padding: 0.5rem 0.75rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+    .header-glass-btn:active { transform: scale(0.95); }
+
+    .new-update-banner {
+      background: linear-gradient(90deg, var(--gold-bg), var(--secondary));
+      border: 2px solid var(--gold);
+      color: var(--foreground);
+      border-radius: 1rem;
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(194, 130, 10, 0.18);
+      width: 100%;
+    }
+
     .sticky-player {
       position: sticky;
-      top: 0.5rem;
+      top: 0.45rem;
       z-index: 30;
-      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.18);
+      border-top: 3px solid var(--primary);
+      box-shadow: 0 10px 28px -8px rgba(45, 20, 10, 0.22);
     }
+
+    .disc-badge {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 9999px;
+      background: radial-gradient(circle at center, #fde68a 0%, #fde68a 22%, #291d18 24%, #1a120e 60%, #443127 100%);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+    .disc-badge.playing {
+      animation: spinSlow 6s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .btn-play-main {
+      background: linear-gradient(180deg, #c82323 0%, #9b1616 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(168, 28, 28, 0.35);
+      border: 1px solid rgba(253, 230, 138, 0.3);
+    }
+    .btn-ctrl-side {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
     .category-strip {
       display: flex;
       gap: 0.5rem;
@@ -200,25 +288,30 @@
       ↓ 下拉刷新戏单
     </div>
 
-    <!-- 顶部栏：大标题 + 刷新 + 家属添戏 -->
-    <header class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+    <!-- 新戏提醒条（仅检测到新戏曲时显示） -->
+    <button id="newUpdateBanner" type="button" class="hidden new-update-banner active:scale-95 transition">
+      🎉 发现新戏曲，点我立即更新
+    </button>
+
+    <!-- 顶部栏：梨园主题大标题 + 刷新 + 家属添戏 -->
+    <header class="opera-header flex items-center justify-between gap-2">
       <div class="min-w-0">
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">戏曲大字版</h1>
-        <p class="text-base text-[var(--muted-foreground)] mt-0.5">点一下就能看 · 播完自动下一段</p>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">🎭 梨园听戏 · 大字版</h1>
+        <p class="opera-subtitle">名家经典 · 息屏连播 · 记住上次进度</p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button
           id="refreshBtn"
           type="button"
-          class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-base font-bold text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition"
-          title="拉取最新戏曲片单"
+          class="header-glass-btn text-base transition"
+          title="检查新戏曲"
         >
           🔄 刷新
         </button>
         <button
           id="openAdminBtn"
           type="button"
-          class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+          class="header-glass-btn text-sm transition"
           title="家属管理：添加本地戏曲或链接"
         >
           ⚙️ 添戏
@@ -258,8 +351,11 @@
 
     <!-- 正在播放区（滚动找戏时固定在顶部可视范围内） -->
     <section id="playerSection" class="sticky-player bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-      <div class="flex items-start justify-between gap-2">
-        <div class="min-w-0">
+      <div class="flex items-center gap-3">
+        <div id="discBadge" class="disc-badge" aria-hidden="true">
+          <span style="font-size: 0.95rem;">🎵</span>
+        </div>
+        <div class="min-w-0 flex-1">
           <div class="flex flex-wrap items-center gap-2">
             <span id="nowGenreBadge" class="inline-block px-3 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-sm font-semibold">
               未选择
@@ -295,21 +391,21 @@
         <button
           id="prevBtn"
           type="button"
-          class="py-3 px-2 rounded-2xl border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-lg font-bold active:scale-95 transition"
+          class="btn-ctrl-side py-3 px-2 rounded-2xl text-lg font-bold active:scale-95 transition"
         >
           ⏮ 上一段
         </button>
         <button
           id="playPauseBtn"
           type="button"
-          class="py-3 px-2 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xl font-bold active:scale-95 transition"
+          class="btn-play-main py-3 px-2 rounded-2xl text-xl font-bold active:scale-95 transition"
         >
           ▶ 播放
         </button>
         <button
           id="nextBtn"
           type="button"
-          class="py-3 px-2 rounded-2xl border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-lg font-bold active:scale-95 transition"
+          class="btn-ctrl-side py-3 px-2 rounded-2xl text-lg font-bold active:scale-95 transition"
         >
           下一段 ⏭
         </button>
@@ -849,18 +945,22 @@
       }
     }
 
+    const discBadge = document.getElementById('discBadge');
+
     // 绑定视频与音频播放器通用事件
     [videoPlayer, audioPlayer].forEach((mediaEl, idx) => {
       const type = idx === 0 ? 'video' : 'audio';
       mediaEl.addEventListener('play', () => {
         if (activeMediaType !== type) return;
         playPauseBtn.textContent = '⏸ 暂停';
+        discBadge.classList.add('playing');
         resumeBadge.classList.add('hidden');
         if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
       });
       mediaEl.addEventListener('pause', () => {
         if (activeMediaType !== type) return;
         playPauseBtn.textContent = '▶ 播放';
+        discBadge.classList.remove('playing');
         if (currentId) saveLastPlayed(currentId, mediaEl.currentTime);
         if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
       });
@@ -1064,7 +1164,9 @@
 
     const refreshBtn = document.getElementById('refreshBtn');
     const pullIndicator = document.getElementById('pullIndicator');
+    const newUpdateBanner = document.getElementById('newUpdateBanner');
     let pullHideTimer = null;
+    let pendingRemoteItems = null;
 
     function showPullMessage(text, autoHideMs = 0) {
       if (pullHideTimer) {
@@ -1080,54 +1182,76 @@
       }
     }
 
+    function normalizeRemoteList(remoteItems) {
+      return remoteItems.map((it, idx) => ({
+        id: it.id || `remote_${idx}`,
+        genre: it.genre || '京剧',
+        title: it.title || '未命名戏曲',
+        artist: it.artist || '',
+        url: it.url || '',
+        mediaType: it.mediaType,
+        isRemote: true
+      }));
+    }
+
+    function applyMergedPlaylist(normalizedRemote) {
+      const localManual = items.filter(i => !i.isDemo && !i.isRemote);
+      const remoteUrls = new Set(normalizedRemote.map(i => i.url));
+      const merged = [
+        ...normalizedRemote,
+        ...localManual.filter(i => !remoteUrls.has(i.url))
+      ];
+      if (merged.length > 0) {
+        items = merged;
+        renderGenres();
+        renderPlaylist();
+        const activeMedia = getActiveMedia();
+        if (!currentId || ((!activeMedia || activeMedia.paused) && !items.some(i => i.id === currentId))) {
+          selectInitialItem();
+        }
+      }
+      pendingRemoteItems = null;
+      newUpdateBanner.classList.add('hidden');
+      refreshBtn.textContent = '🔄 刷新';
+    }
+
+    function countNewItems(normalizedRemote) {
+      const existingUrls = new Set(items.filter(i => i.url).map(i => i.url));
+      return normalizedRemote.filter(i => i.url && !existingUrls.has(i.url)).length;
+    }
+
     async function loadRemotePlaylist(manual = false) {
       if (manual) {
         refreshBtn.disabled = true;
         refreshBtn.textContent = '⏳ 刷新中';
-        showPullMessage('⏳ 正在拉取最新戏单...');
+        showPullMessage('⏳ 正在检查新戏曲...');
       }
       try {
         const res = await fetch(`./playlist.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) {
-          if (manual) showPullMessage('⚠️ 暂未检测到远程片单', 2500);
+          if (manual) showPullMessage('⚠️ 暂未检测到远程片单', 2000);
           return;
         }
         const remoteItems = await res.json();
         if (!Array.isArray(remoteItems) || remoteItems.length === 0) {
-          if (manual) showPullMessage('✅ 当前已是最新戏单', 2500);
+          if (manual) showPullMessage('✅ 当前已是最新戏单', 1800);
           return;
         }
 
-        const localManual = items.filter(i => !i.isDemo && !i.isRemote);
-        const normalizedRemote = remoteItems.map((it, idx) => ({
-          id: it.id || `remote_${idx}`,
-          genre: it.genre || '京剧',
-          title: it.title || '未命名戏曲',
-          artist: it.artist || '',
-          url: it.url || '',
-          mediaType: it.mediaType,
-          isRemote: true
-        }));
-        const remoteUrls = new Set(normalizedRemote.map(i => i.url));
-        const merged = [
-          ...normalizedRemote,
-          ...localManual.filter(i => !remoteUrls.has(i.url))
-        ];
-        if (merged.length > 0) {
-          items = merged;
-          renderGenres();
-          renderPlaylist();
-          const activeMedia = getActiveMedia();
-          if (!currentId || ((!activeMedia || activeMedia.paused) && !items.some(i => i.id === currentId))) {
-            selectInitialItem();
-          }
-          if (manual) {
-            showPullMessage(`✅ 已更新到最新戏单（共 ${items.length} 段）`, 2500);
+        const normalizedRemote = normalizeRemoteList(remoteItems);
+        const newCount = countNewItems(normalizedRemote);
+
+        applyMergedPlaylist(normalizedRemote);
+        if (manual) {
+          if (newCount > 0) {
+            showPullMessage(`✅ 已加入 ${newCount} 段新戏曲（共 ${items.length} 段）`, 2800);
+          } else {
+            showPullMessage(`✅ 当前已是最新戏单（共 ${items.length} 段）`, 1800);
           }
         }
       } catch (e) {
         if (manual) {
-          showPullMessage('⚠️ 网络较慢，已保留当前戏单', 2500);
+          showPullMessage('⚠️ 网络较慢，已保留当前戏单', 2000);
         }
       } finally {
         if (manual) {
@@ -1137,7 +1261,43 @@
       }
     }
 
+    // 后台静默检查：仅当发现有新戏曲时才弹出提醒条
+    async function checkForNewOperas() {
+      try {
+        const res = await fetch(`./playlist.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const remoteItems = await res.json();
+        if (!Array.isArray(remoteItems) || remoteItems.length === 0) return;
+
+        const normalizedRemote = normalizeRemoteList(remoteItems);
+        const newCount = countNewItems(normalizedRemote);
+        if (newCount > 0) {
+          pendingRemoteItems = normalizedRemote;
+          newUpdateBanner.textContent = `🎉 发现 ${newCount} 段新戏曲，点我立即更新`;
+          newUpdateBanner.classList.remove('hidden');
+          refreshBtn.textContent = '🔄 有新戏';
+        }
+      } catch (e) {}
+    }
+
+    newUpdateBanner.onclick = () => {
+      if (pendingRemoteItems) {
+        const added = countNewItems(pendingRemoteItems);
+        applyMergedPlaylist(pendingRemoteItems);
+        showPullMessage(`✅ 已更新 ${added} 段新戏曲（共 ${items.length} 段）`, 2800);
+      } else {
+        loadRemotePlaylist(true);
+      }
+    };
+
     refreshBtn.onclick = () => loadRemotePlaylist(true);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        checkForNewOperas();
+      }
+    });
+    setInterval(checkForNewOperas, 5 * 60 * 1000);
 
     // 手机端顶部下拉刷新
     let pullStartY = null;
