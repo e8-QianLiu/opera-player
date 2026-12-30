@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>戏曲大字版 · 极简看戏听戏</title>
+  <style>
+    :root {
+      --background: #faf8f5;
+      --foreground: #1c1917;
+      --card: #ffffff;
+      --border: #d6d3d1;
+      --primary: #b91c1c;
+      --primary-foreground: #ffffff;
+      --secondary: #f5f0e6;
+      --secondary-foreground: #1c1917;
+      --muted-foreground: #57534e;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #141210;
+        --foreground: #fafaf9;
+        --card: #1f1c18;
+        --border: #3f3a34;
+        --primary: #dc2626;
+        --primary-foreground: #ffffff;
+        --secondary: #292520;
+        --secondary-foreground: #fafaf9;
+        --muted-foreground: #a8a29e;
+        --error: #f87171;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; padding: 0; background: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    h1, h2, h3, p { margin: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    button { border: 0; background: none; cursor: pointer; }
+
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+
+    .grid { display: grid; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+    .w-full { width: 100%; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .aspect-video { aspect-ratio: 16 / 9; }
+
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-12 { padding-bottom: 3rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .leading-snug { line-height: 1.375; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .break-words { overflow-wrap: break-word; }
+
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .border { border: 1px solid var(--border); }
+    .border-2 { border: 2px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.06); }
+
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-black { background-color: #000000; }
+    .bg-black\/90 { background-color: rgba(0,0,0,0.9); }
+    .bg-black\/60 { background-color: rgba(0,0,0,0.6); }
+
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+
+    .opacity-90 { opacity: 0.9; }
+    .opacity-50 { opacity: 0.5; }
+    .cursor-pointer { cursor: pointer; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .z-50 { z-index: 50; }
+    .transition { transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease; }
+    .active\:scale-95:active { transform: scale(0.95); }
+    .active\:scale-\[0\.99\]:active { transform: scale(0.99); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:w-auto { width: auto; }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .sm\:col-span-1 { grid-column: span 1 / span 1; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-2xl mx-auto px-4 py-4 pb-12 space-y-5">
+
+    <!-- 顶部栏：大标题 + 防误触家属设置按钮 -->
+    <header class="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">戏曲大字版</h1>
+        <p class="text-base text-[var(--muted-foreground)] mt-0.5">点一下就能看 · 播完自动下一段</p>
+      </div>
+      <button
+        id="openAdminBtn"
+        type="button"
+        class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0"
+        title="家属管理：添加本地戏曲或链接"
+      >
+        ⚙️ 家属添戏
+      </button>
+    </header>
+
+    <!-- 继续上次观看（有记录时显示） -->
+    <section id="resumeCard" class="hidden bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-sm font-semibold text-[var(--primary)]">上次看到这里</div>
+          <div id="resumeTitle" class="text-xl font-bold truncate mt-1"></div>
+          <div id="resumeMeta" class="text-base text-[var(--muted-foreground)] mt-0.5"></div>
+        </div>
+        <button
+          id="resumeBtn"
+          type="button"
+          class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xl font-bold shrink-0 active:scale-95 transition"
+        >
+          ▶ 继续看
+        </button>
+      </div>
+    </section>
+
+    <!-- 分类方式切换：按剧种 / 按名家 -->
+    <section aria-label="选择分类方式" class="space-y-3">
+      <div class="grid grid-cols-2 gap-3">
+        <button
+          id="modeGenreBtn"
+          type="button"
+          class="py-3.5 px-4 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xl font-bold shadow-sm transition active:scale-95"
+        >
+          🎭 按剧种
+        </button>
+        <button
+          id="modeArtistBtn"
+          type="button"
+          class="py-3.5 px-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-xl font-bold transition active:scale-95"
+        >
+          🎤 按名家
+        </button>
+      </div>
+      <div id="genreGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <!-- 由 JS 渲染 -->
+      </div>
+    </section>
+
+    <!-- 正在播放区 -->
+    <section id="playerSection" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4 shadow-sm">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <span id="nowGenreBadge" class="inline-block px-3 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-sm font-semibold">
+            未选择
+          </span>
+          <h2 id="nowTitle" class="text-2xl font-bold mt-2 leading-snug">请点下方戏曲开始播放</h2>
+          <p id="nowArtist" class="text-lg text-[var(--muted-foreground)] mt-1"></p>
+        </div>
+      </div>
+
+      <!-- 视频/音频容器 -->
+      <div id="mediaWrapper" class="rounded-2xl overflow-hidden bg-black/90 border border-[var(--border)]">
+        <video
+          id="videoPlayer"
+          class="w-full aspect-video bg-black"
+          playsinline
+          webkit-playsinline
+          controls
+        ></video>
+        <div id="audioOnlyBanner" class="hidden py-8 px-4 text-center space-y-3 bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          <div class="text-4xl">📻</div>
+          <div id="audioBannerTitle" class="text-2xl font-bold">纯听戏模式</div>
+          <div id="audioStatusText" class="text-lg text-[var(--muted-foreground)]">纯音频在手机浏览器中支持息屏继续听</div>
+          <audio id="audioPlayer" controls class="w-full hidden"></audio>
+        </div>
+      </div>
+
+      <!-- 超大主控按钮 -->
+      <div class="grid grid-cols-3 gap-3">
+        <button
+          id="prevBtn"
+          type="button"
+          class="py-4 px-2 rounded-2xl border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xl font-bold active:scale-95 transition"
+        >
+          ⏮ 上一段
+        </button>
+        <button
+          id="playPauseBtn"
+          type="button"
+          class="py-4 px-2 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-2xl font-bold active:scale-95 transition"
+        >
+          ▶ 播放
+        </button>
+        <button
+          id="nextBtn"
+          type="button"
+          class="py-4 px-2 rounded-2xl border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xl font-bold active:scale-95 transition"
+        >
+          下一段 ⏭
+        </button>
+      </div>
+
+      <!-- 常用辅助大按钮：快退/快进/只听声音/定时关闭/屏幕常亮 -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <button
+          id="rewindBtn"
+          type="button"
+          class="py-3 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-lg font-semibold active:scale-95 transition"
+        >
+          ↺ 退15秒
+        </button>
+        <button
+          id="forwardBtn"
+          type="button"
+          class="py-3 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-lg font-semibold active:scale-95 transition"
+        >
+          进15秒 ↻
+        </button>
+        <button
+          id="audioModeBtn"
+          type="button"
+          class="py-3 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-lg font-semibold active:scale-95 transition"
+        >
+          📻 只听声音
+        </button>
+        <button
+          id="sleepBtn"
+          type="button"
+          class="py-3 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-lg font-semibold active:scale-95 transition"
+        >
+          ⏰ 定时: 关
+        </button>
+        <button
+          id="wakeLockBtn"
+          type="button"
+          class="col-span-2 sm:col-span-1 py-3 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-lg font-semibold active:scale-95 transition"
+        >
+          💡 常亮: 关
+        </button>
+      </div>
+
+      <!-- 提示信息 -->
+      <p id="playerNotice" class="hidden text-base px-4 py-3 rounded-xl bg-[var(--secondary)] text-[var(--foreground)]"></p>
+    </section>
+
+    <!-- 曲目大字列表 -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="listHeading" class="text-xl font-bold">全部戏曲</h3>
+        <span id="listCount" class="text-base text-[var(--muted-foreground)]"></span>
+      </div>
+      <div id="playlistContainer" class="space-y-3">
+        <!-- 由 JS 渲染 -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 家属管理弹窗（导入本地文件 / 编辑片单） -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+        <h3 class="text-xl font-bold">家属管理 · 添加戏曲</h3>
+        <button id="closeAdminBtn" type="button" class="px-3 py-1 rounded-lg border border-[var(--border)] text-base">关闭</button>
+      </div>
+
+      <!-- 方式一：本地文件批量导入 -->
+      <div class="space-y-2 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+        <div class="font-bold text-base">方式一：直接选手机/电脑里的戏曲文件（推荐）</div>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          支持 MP4、MKV、MP3、M4A 等格式。可一次性多选，免联网、无广告。
+        </p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <label class="text-sm font-semibold">归类到：</label>
+          <select id="importGenreSelect" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base">
+            <option value="京剧">京剧</option>
+            <option value="越剧">越剧</option>
+            <option value="黄梅戏">黄梅戏</option>
+            <option value="豫剧">豫剧</option>
+            <option value="评剧">评剧</option>
+            <option value="其他戏曲">其他戏曲</option>
+          </select>
+        </div>
+        <label class="block mt-2">
+          <span class="inline-block w-full text-center py-3 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold cursor-pointer">
+            📁 选择本地视频 / 音频文件（可多选）
+          </span>
+          <input id="localFileInput" type="file" multiple accept="video/*,audio/*" class="hidden" />
+        </label>
+      </div>
+
+      <!-- 方式二：添加单条网络直链 -->
+      <div class="space-y-2 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+        <div class="font-bold text-base">方式二：添加网络视频/音频直链</div>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          适合把文件放在自家 NAS、网盘直链或静态空间后填入地址。
+        </p>
+        <input id="addTitle" type="text" placeholder="剧目名称（如：女驸马 选段）" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="addArtist" type="text" placeholder="名家/剧团（选填）" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base" />
+          <select id="addGenre" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base">
+            <option value="黄梅戏">黄梅戏</option>
+            <option value="京剧">京剧</option>
+            <option value="越剧">越剧</option>
+            <option value="豫剧">豫剧</option>
+            <option value="评剧">评剧</option>
+            <option value="其他戏曲">其他戏曲</option>
+          </select>
+        </div>
+        <input id="addUrl" type="url" placeholder="视频/音频链接（https://...mp4 或 .mp3）" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base" />
+        <button id="addUrlBtn" type="button" class="w-full py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold">
+          + 加入片单
+        </button>
+      </div>
+
+      <!-- 重置与导出 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+        <button id="exportJsonBtn" type="button" class="px-3 py-2 rounded-lg border border-[var(--border)] text-sm">导出当前片单 JSON</button>
+        <button id="resetDemoBtn" type="button" class="px-3 py-2 rounded-lg border border-[var(--border)] text-sm text-[var(--error)]">恢复默认示例</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 默认示例曲目（说明：真实使用时可通过上方“家属添戏”导入本地视频/音频或填入自建片源直链）
+    const DEFAULT_ITEMS = [
+      { id: 'd1', genre: '黄梅戏', title: '女驸马 · 谁料皇榜中状元', artist: '严凤英（示例条目）', url: '', isDemo: true },
+      { id: 'd2', genre: '黄梅戏', title: '天仙配 · 夫妻双双把家还', artist: '经典选段（示例条目）', url: '', isDemo: true },
+      { id: 'd3', genre: '京剧', title: '贵妃醉酒 · 海岛冰轮初转腾', artist: '梅兰芳（示例条目）', url: '', isDemo: true },
+      { id: 'd4', genre: '京剧', title: '空城计 · 我正在城楼观山景', artist: '经典老生（示例条目）', url: '', isDemo: true },
+      { id: 'd5', genre: '越剧', title: '红楼梦 · 天上掉下个林妹妹', artist: '徐玉兰 / 王文娟（示例条目）', url: '', isDemo: true },
+      { id: 'd6', genre: '豫剧', title: '花木兰 · 刘大哥讲话理太偏', artist: '常香玉（示例条目）', url: '', isDemo: true },
+      { id: 'd7', genre: '评剧', title: '花为媒 · 报花名', artist: '新凤霞（示例条目）', url: '', isDemo: true }
+    ];
+
+    const STORAGE_KEY_ITEMS = 'opera_elder_items_v1';
+    const STORAGE_KEY_LAST = 'opera_elder_last_v1';
+
+    let items = loadItems();
+    let filterMode = 'genre'; // 'genre' | 'artist'
+    let currentGenre = '全部';
+    let currentArtist = '全部名家';
+    let currentId = null;
+    let audioOnly = false;
+    let activeMediaType = 'video'; // 'audio' | 'video'
+    let sleepMinutes = 0; // 0, 30, 60
+    let sleepTimerId = null;
+    let wakeLock = null;
+    let wakeLockEnabled = false;
+
+    // DOM
+    const modeGenreBtn = document.getElementById('modeGenreBtn');
+    const modeArtistBtn = document.getElementById('modeArtistBtn');
+    const genreGrid = document.getElementById('genreGrid');
+    const playlistContainer = document.getElementById('playlistContainer');
+    const listHeading = document.getElementById('listHeading');
+    const listCount = document.getElementById('listCount');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const audioOnlyBanner = document.getElementById('audioOnlyBanner');
+    const audioBannerTitle = document.getElementById('audioBannerTitle');
+    const audioStatusText = document.getElementById('audioStatusText');
+    const nowGenreBadge = document.getElementById('nowGenreBadge');
+    const nowTitle = document.getElementById('nowTitle');
+    const nowArtist = document.getElementById('nowArtist');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const rewindBtn = document.getElementById('rewindBtn');
+    const forwardBtn = document.getElementById('forwardBtn');
+    const audioModeBtn = document.getElementById('audioModeBtn');
+    const sleepBtn = document.getElementById('sleepBtn');
+    const wakeLockBtn = document.getElementById('wakeLockBtn');
+    const playerNotice = document.getElementById('playerNotice');
+    const resumeCard = document.getElementById('resumeCard');
+    const resumeTitle = document.getElementById('resumeTitle');
+    const resumeMeta = document.getElementById('resumeMeta');
+    const resumeBtn = document.getElementById('resumeBtn');
+
+    // Admin DOM
+    const adminModal = document.getElementById('adminModal');
+    const openAdminBtn = document.getElementById('openAdminBtn');
+    const closeAdminBtn = document.getElementById('closeAdminBtn');
+    const localFileInput = document.getElementById('localFileInput');
+    const importGenreSelect = document.getElementById('importGenreSelect');
+    const addUrlBtn = document.getElementById('addUrlBtn');
+    const exportJsonBtn = document.getElementById('exportJsonBtn');
+    const resetDemoBtn = document.getElementById('resetDemoBtn');
+
+    function isAudioItem(item) {
+      if (!item) return false;
+      if (item.mediaType === 'audio') return true;
+      if (item.mediaType === 'video') return false;
+      const url = (item.url || '').toLowerCase().split('?')[0];
+      return /\.(mp3|m4a|aac|ogg|wav|flac|opus)$/.test(url);
+    }
+
+    function getActiveMedia() {
+      return activeMediaType === 'audio' ? audioPlayer : videoPlayer;
+    }
+
+    function updateMediaDisplay() {
+      if (activeMediaType === 'audio') {
+        videoPlayer.classList.add('hidden');
+        audioOnlyBanner.classList.remove('hidden');
+        audioPlayer.classList.remove('hidden');
+        audioBannerTitle.textContent = '纯音频模式（支持息屏听）';
+        audioModeBtn.disabled = true;
+        audioModeBtn.classList.add('opacity-50');
+        audioModeBtn.textContent = '📻 纯音频';
+      } else {
+        audioPlayer.classList.add('hidden');
+        audioModeBtn.disabled = false;
+        audioModeBtn.classList.remove('opacity-50');
+        if (audioOnly) {
+          videoPlayer.classList.add('hidden');
+          audioOnlyBanner.classList.remove('hidden');
+          audioBannerTitle.textContent = '纯听戏模式（已隐藏画面）';
+          audioModeBtn.textContent = '📺 看画面';
+        } else {
+          videoPlayer.classList.remove('hidden');
+          audioOnlyBanner.classList.add('hidden');
+          audioModeBtn.textContent = '📻 只听声音';
+        }
+      }
+    }
+
+    function updateMediaSession(item) {
+      if (!('mediaSession' in navigator) || !item) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: item.title,
+          artist: item.artist || '戏曲大字版',
+          album: item.genre || '经典戏曲'
+        });
+        navigator.mediaSession.setActionHandler('play', () => getActiveMedia().play());
+        navigator.mediaSession.setActionHandler('pause', () => getActiveMedia().pause());
+        navigator.mediaSession.setActionHandler('previoustrack', () => playAdjacent(-1));
+        navigator.mediaSession.setActionHandler('nexttrack', () => playAdjacent(1));
+        navigator.mediaSession.setActionHandler('seekbackward', () => {
+          const m = getActiveMedia();
+          if (m.src) m.currentTime = Math.max(0, m.currentTime - 15);
+        });
+        navigator.mediaSession.setActionHandler('seekforward', () => {
+          const m = getActiveMedia();
+          if (m.src) m.currentTime = Math.min(m.duration || 0, m.currentTime + 15);
+        });
+      } catch (e) {}
+    }
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_ITEMS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...DEFAULT_ITEMS];
+    }
+
+    function saveItems() {
+      try {
+        const persistable = items.filter(it => !it.isLocalBlob);
+        if (persistable.length > 0) {
+          localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(persistable));
+        }
+      } catch (e) {}
+    }
+
+    function normalizeArtistNames(artistStr) {
+      if (!artistStr) return [];
+      const cleaned = artistStr.replace(/（示例条目）/g, '').trim();
+      if (!cleaned || cleaned === '本地文件' || cleaned === '自建片源') return [];
+      return cleaned.split(/[\/、,&，]/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function getGenres() {
+      const set = new Set(['全部']);
+      items.forEach(it => set.add(it.genre || '其他戏曲'));
+      return Array.from(set);
+    }
+
+    function getArtists() {
+      const set = new Set(['全部名家']);
+      items.forEach(it => {
+        const names = normalizeArtistNames(it.artist);
+        if (names.length === 0) {
+          set.add('其他名家');
+        } else {
+          names.forEach(n => set.add(n));
+        }
+      });
+      return Array.from(set);
+    }
+
+    function getFilteredItems() {
+      if (filterMode === 'genre') {
+        if (currentGenre === '全部') return items;
+        return items.filter(it => it.genre === currentGenre);
+      } else {
+        if (currentArtist === '全部名家') return items;
+        if (currentArtist === '其他名家') {
+          return items.filter(it => normalizeArtistNames(it.artist).length === 0);
+        }
+        return items.filter(it => normalizeArtistNames(it.artist).includes(currentArtist));
+      }
+    }
+
+    function updateFilterModeButtons() {
+      const activeCls = 'py-3.5 px-4 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xl font-bold shadow-sm transition active:scale-95';
+      const inactiveCls = 'py-3.5 px-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-xl font-bold transition active:scale-95';
+      modeGenreBtn.className = filterMode === 'genre' ? activeCls : inactiveCls;
+      modeArtistBtn.className = filterMode === 'artist' ? activeCls : inactiveCls;
+    }
+
+    modeGenreBtn.onclick = () => {
+      filterMode = 'genre';
+      updateFilterModeButtons();
+      renderGenres();
+      renderPlaylist();
+    };
+
+    modeArtistBtn.onclick = () => {
+      filterMode = 'artist';
+      updateFilterModeButtons();
+      renderGenres();
+      renderPlaylist();
+    };
+
+    function renderGenres() {
+      updateFilterModeButtons();
+      const categories = filterMode === 'genre' ? getGenres() : getArtists();
+      const activeValue = filterMode === 'genre' ? currentGenre : currentArtist;
+
+      genreGrid.innerHTML = '';
+      categories.forEach(cat => {
+        const active = cat === activeValue;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'py-4 px-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xl font-bold shadow-sm transition active:scale-95'
+          : 'py-4 px-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-xl font-bold hover:border-[var(--primary)] transition active:scale-95';
+
+        let count = items.length;
+        if (filterMode === 'genre') {
+          count = cat === '全部' ? items.length : items.filter(i => i.genre === cat).length;
+        } else {
+          if (cat === '全部名家') count = items.length;
+          else if (cat === '其他名家') count = items.filter(i => normalizeArtistNames(i.artist).length === 0).length;
+          else count = items.filter(i => normalizeArtistNames(i.artist).includes(cat)).length;
+        }
+
+        btn.textContent = `${cat} (${count})`;
+        btn.onclick = () => {
+          if (filterMode === 'genre') currentGenre = cat;
+          else currentArtist = cat;
+          renderGenres();
+          renderPlaylist();
+        };
+        genreGrid.appendChild(btn);
+      });
+    }
+
+    function renderPlaylist() {
+      const list = getFilteredItems();
+      if (filterMode === 'genre') {
+        listHeading.textContent = currentGenre === '全部' ? '全部戏曲' : `${currentGenre}选段`;
+      } else {
+        listHeading.textContent = currentArtist === '全部名家' ? '全部戏曲' : `${currentArtist} 选段`;
+      }
+      listCount.textContent = `共 ${list.length} 段`;
+      playlistContainer.innerHTML = '';
+
+      if (list.length === 0) {
+        playlistContainer.innerHTML = '<div class="p-6 text-center text-lg text-[var(--muted-foreground)] bg-[var(--card)] rounded-2xl border border-[var(--border)]">这个分类里还没有戏曲，可点右上角「家属添戏」导入。</div>';
+        return;
+      }
+
+      list.forEach((item, idx) => {
+        const isPlaying = item.id === currentId;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = isPlaying
+          ? 'w-full text-left p-4 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm transition active:scale-[0.99] flex items-center justify-between gap-3'
+          : 'w-full text-left p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition active:scale-[0.99] flex items-center justify-between gap-3';
+
+        const left = document.createElement('div');
+        left.className = 'min-w-0';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'text-xl font-bold leading-snug break-words';
+        titleEl.textContent = `${idx + 1}. ${item.title}`;
+
+        const metaEl = document.createElement('div');
+        metaEl.className = isPlaying ? 'text-base opacity-90 mt-1' : 'text-base text-[var(--muted-foreground)] mt-1';
+        const typeTag = item.url ? (isAudioItem(item) ? '纯音频·可息屏' : '视频') : '';
+        metaEl.textContent = [item.genre, item.artist, typeTag].filter(Boolean).join(' · ');
+
+        left.appendChild(titleEl);
+        left.appendChild(metaEl);
+
+        const right = document.createElement('div');
+        right.className = 'text-2xl font-bold shrink-0';
+        right.textContent = isPlaying ? '🔊' : '▶';
+
+        card.appendChild(left);
+        card.appendChild(right);
+        card.onclick = () => playItem(item.id, 0);
+        playlistContainer.appendChild(card);
+      });
+    }
+
+    function showNotice(msg) {
+      if (!msg) {
+        playerNotice.classList.add('hidden');
+        playerNotice.textContent = '';
+        return;
+      }
+      playerNotice.textContent = msg;
+      playerNotice.classList.remove('hidden');
+    }
+
+    function stopUnusedMedia(exceptType) {
+      const target = exceptType === 'audio' ? videoPlayer : audioPlayer;
+      target.pause();
+      target.removeAttribute('src');
+      target.load();
+    }
+
+    function playItem(id, startTime = 0) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+
+      currentId = id;
+      nowGenreBadge.textContent = item.genre || '戏曲';
+      nowTitle.textContent = item.title;
+      nowArtist.textContent = item.artist || '';
+      renderPlaylist();
+
+      if (!item.url) {
+        stopUnusedMedia('audio');
+        stopUnusedMedia('video');
+        activeMediaType = 'video';
+        updateMediaDisplay();
+        playPauseBtn.textContent = '▶ 播放';
+        showNotice('这是示例条目，暂无内置片源。请点击右上角「⚙️ 家属添戏」，选择手机/电脑里的本地 MP4/MP3 戏曲文件，即可直接播放！');
+        return;
+      }
+
+      showNotice('');
+      activeMediaType = isAudioItem(item) ? 'audio' : 'video';
+      stopUnusedMedia(activeMediaType);
+      updateMediaDisplay();
+      updateMediaSession(item);
+
+      const media = getActiveMedia();
+      media.src = item.url;
+      media.load();
+      if (startTime > 0) {
+        media.addEventListener('loadedmetadata', function onMeta() {
+          media.currentTime = startTime;
+          media.removeEventListener('loadedmetadata', onMeta);
+        });
+      }
+      media.play().then(() => {
+        playPauseBtn.textContent = '⏸ 暂停';
+        audioStatusText.textContent = `正在播放：${item.title}`;
+      }).catch(() => {
+        playPauseBtn.textContent = '▶ 播放';
+      });
+      saveLastPlayed(item.id, startTime);
+    }
+
+    function playAdjacent(step) {
+      const list = getFilteredItems();
+      if (list.length === 0) return;
+      const idx = list.findIndex(i => i.id === currentId);
+      const nextIdx = idx === -1 ? 0 : (idx + step + list.length) % list.length;
+      playItem(list[nextIdx].id, 0);
+    }
+
+    function saveLastPlayed(id, time) {
+      try {
+        localStorage.setItem(STORAGE_KEY_LAST, JSON.stringify({ id, time: Math.floor(time || 0) }));
+      } catch (e) {}
+    }
+
+    function checkResumeCard() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_LAST);
+        if (!raw) return;
+        const { id, time } = JSON.parse(raw);
+        const item = items.find(i => i.id === id);
+        if (!item || !item.url) return;
+        const min = Math.floor((time || 0) / 60);
+        const sec = (time || 0) % 60;
+        resumeTitle.textContent = item.title;
+        resumeMeta.textContent = `${item.genre} · 上次看到 ${min}分${sec}秒`;
+        resumeCard.classList.remove('hidden');
+        resumeBtn.onclick = () => {
+          resumeCard.classList.add('hidden');
+          playItem(item.id, time || 0);
+        };
+      } catch (e) {}
+    }
+
+    // 绑定视频与音频播放器通用事件
+    [videoPlayer, audioPlayer].forEach((mediaEl, idx) => {
+      const type = idx === 0 ? 'video' : 'audio';
+      mediaEl.addEventListener('play', () => {
+        if (activeMediaType !== type) return;
+        playPauseBtn.textContent = '⏸ 暂停';
+        audioStatusText.textContent = `正在播放：${nowTitle.textContent}`;
+        if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+      });
+      mediaEl.addEventListener('pause', () => {
+        if (activeMediaType !== type) return;
+        playPauseBtn.textContent = '▶ 播放';
+        if (currentId) saveLastPlayed(currentId, mediaEl.currentTime);
+        if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+      });
+      mediaEl.addEventListener('timeupdate', () => {
+        if (activeMediaType !== type) return;
+        if (currentId && Math.floor(mediaEl.currentTime) % 5 === 0) {
+          saveLastPlayed(currentId, mediaEl.currentTime);
+        }
+      });
+      mediaEl.addEventListener('ended', () => {
+        if (activeMediaType !== type) return;
+        playAdjacent(1);
+      });
+    });
+
+    // 控制按钮
+    playPauseBtn.onclick = () => {
+      if (!currentId) {
+        const list = getFilteredItems();
+        if (list.length > 0) playItem(list[0].id, 0);
+        return;
+      }
+      const media = getActiveMedia();
+      if (!media.src) {
+        showNotice('当前为示例条目，请点右上角「⚙️ 家属添戏」导入本地戏曲文件。');
+        return;
+      }
+      if (media.paused) {
+        media.play();
+      } else {
+        media.pause();
+      }
+    };
+
+    prevBtn.onclick = () => playAdjacent(-1);
+    nextBtn.onclick = () => playAdjacent(1);
+
+    rewindBtn.onclick = () => {
+      const media = getActiveMedia();
+      if (media.src) media.currentTime = Math.max(0, media.currentTime - 15);
+    };
+    forwardBtn.onclick = () => {
+      const media = getActiveMedia();
+      if (media.src) media.currentTime = Math.min(media.duration || 0, media.currentTime + 15);
+    };
+
+    audioModeBtn.onclick = () => {
+      if (activeMediaType === 'audio') return;
+      audioOnly = !audioOnly;
+      updateMediaDisplay();
+    };
+
+    sleepBtn.onclick = () => {
+      const cycle = [0, 30, 60];
+      sleepMinutes = cycle[(cycle.indexOf(sleepMinutes) + 1) % cycle.length];
+      if (sleepTimerId) {
+        clearTimeout(sleepTimerId);
+        sleepTimerId = null;
+      }
+      if (sleepMinutes === 0) {
+        sleepBtn.textContent = '⏰ 定时: 关';
+      } else {
+        sleepBtn.textContent = `⏰ ${sleepMinutes}分后停`;
+        sleepTimerId = setTimeout(() => {
+          getActiveMedia().pause();
+          sleepMinutes = 0;
+          sleepBtn.textContent = '⏰ 定时: 关';
+        }, sleepMinutes * 60 * 1000);
+      }
+    };
+
+    // 屏幕常亮 (Wake Lock)
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator)) {
+        showNotice('当前浏览器不支持网页常亮控制，请在手机系统设置中调整自动息屏时间。');
+        return false;
+      }
+      try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => {
+          if (!wakeLockEnabled) {
+            wakeLockBtn.textContent = '💡 常亮: 关';
+          }
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    wakeLockBtn.onclick = async () => {
+      if (wakeLockEnabled) {
+        wakeLockEnabled = false;
+        if (wakeLock) {
+          await wakeLock.release();
+          wakeLock = null;
+        }
+        wakeLockBtn.textContent = '💡 常亮: 关';
+        wakeLockBtn.classList.remove('border-[var(--primary)]', 'text-[var(--primary)]');
+      } else {
+        const ok = await requestWakeLock();
+        if (ok) {
+          wakeLockEnabled = true;
+          wakeLockBtn.textContent = '💡 常亮: 开';
+          wakeLockBtn.classList.add('border-[var(--primary)]', 'text-[var(--primary)]');
+        }
+      }
+    };
+
+    document.addEventListener('visibilitychange', async () => {
+      if (wakeLockEnabled && document.visibilityState === 'visible') {
+        await requestWakeLock();
+      }
+    });
+
+    // 家属管理弹窗
+    openAdminBtn.onclick = () => adminModal.classList.remove('hidden');
+    closeAdminBtn.onclick = () => adminModal.classList.add('hidden');
+    adminModal.onclick = (e) => {
+      if (e.target === adminModal) adminModal.classList.add('hidden');
+    };
+
+    localFileInput.onchange = (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+      const genre = importGenreSelect.value;
+
+      if (items.every(i => i.isDemo)) {
+        items = [];
+      }
+
+      const added = files.map((file, i) => ({
+        id: `local_${Date.now()}_${i}`,
+        genre,
+        title: file.name.replace(/\.[^/.]+$/, ''),
+        artist: '本地文件',
+        url: URL.createObjectURL(file),
+        mediaType: file.type.startsWith('audio/') ? 'audio' : 'video',
+        isLocalBlob: true
+      }));
+
+      items = [...added, ...items];
+      currentGenre = genre;
+      renderGenres();
+      renderPlaylist();
+      adminModal.classList.add('hidden');
+      playItem(added[0].id, 0);
+      localFileInput.value = '';
+    };
+
+    addUrlBtn.onclick = () => {
+      const title = document.getElementById('addTitle').value.trim();
+      const artist = document.getElementById('addArtist').value.trim();
+      const genre = document.getElementById('addGenre').value;
+      const url = document.getElementById('addUrl').value.trim();
+      if (!title || !url) {
+        alert('请填写剧目名称和播放链接');
+        return;
+      }
+      if (items.every(i => i.isDemo)) {
+        items = [];
+      }
+      const newItem = {
+        id: `url_${Date.now()}`,
+        genre,
+        title,
+        artist: artist || '自建片源',
+        url
+      };
+      items = [newItem, ...items];
+      saveItems();
+      currentGenre = genre;
+      renderGenres();
+      renderPlaylist();
+      document.getElementById('addTitle').value = '';
+      document.getElementById('addArtist').value = '';
+      document.getElementById('addUrl').value = '';
+      adminModal.classList.add('hidden');
+      playItem(newItem.id, 0);
+    };
+
+    exportJsonBtn.onclick = () => {
+      const clean = items.filter(i => !i.isLocalBlob);
+      const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'opera-playlist.json';
+      a.click();
+    };
+
+    resetDemoBtn.onclick = () => {
+      localStorage.removeItem(STORAGE_KEY_ITEMS);
+      localStorage.removeItem(STORAGE_KEY_LAST);
+      items = [...DEFAULT_ITEMS];
+      currentGenre = '全部';
+      currentId = null;
+      renderGenres();
+      renderPlaylist();
+      adminModal.classList.add('hidden');
+    };
+
+    async function loadRemotePlaylist() {
+      try {
+        const res = await fetch(`./playlist.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const remoteItems = await res.json();
+        if (!Array.isArray(remoteItems) || remoteItems.length === 0) return;
+
+        // 合并远程片单与本地手动添加的链接（去重），并去掉占位示例
+        const localManual = items.filter(i => !i.isDemo && !i.isRemote);
+        const normalizedRemote = remoteItems.map((it, idx) => ({
+          id: it.id || `remote_${idx}`,
+          genre: it.genre || '京剧',
+          title: it.title || '未命名戏曲',
+          artist: it.artist || '',
+          url: it.url || '',
+          mediaType: it.mediaType,
+          isRemote: true
+        }));
+        const remoteUrls = new Set(normalizedRemote.map(i => i.url));
+        const merged = [
+          ...normalizedRemote,
+          ...localManual.filter(i => !remoteUrls.has(i.url))
+        ];
+        if (merged.length > 0) {
+          items = merged;
+          renderGenres();
+          renderPlaylist();
+          checkResumeCard();
+        }
+      } catch (e) {
+        // 本地直接打开或无 playlist.json 时静默跳过
+      }
+    }
+
+    // 初始化
+    renderGenres();
+    renderPlaylist();
+    checkResumeCard();
+    loadRemotePlaylist();
+  </script>
+</body>
+</html>
