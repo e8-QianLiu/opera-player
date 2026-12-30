@@ -25,6 +25,7 @@ VIDEO_EXTS = {".mp4", ".webm", ".mkv", ".mov"}
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIO_DIR = ROOT / "audio"
+EXTERNAL_LINKS_FILE = ROOT / "external_links.json"
 OUTPUT_FILE = ROOT / "playlist.json"
 
 
@@ -89,6 +90,18 @@ def main():
             "url": encoded_url,
             "mediaType": media_type,
         })
+
+    if EXTERNAL_LINKS_FILE.exists():
+        ext_items = json.loads(EXTERNAL_LINKS_FILE.read_text(encoding="utf-8"))
+        if isinstance(ext_items, list):
+            for ext in ext_items:
+                if isinstance(ext, dict) and ext.get("url"):
+                    items.append({
+                        **ext,
+                        "genre": normalize_genre(ext.get("genre", "京剧")),
+                        "artist": normalize_artist(ext.get("artist", "")),
+                        "mediaType": ext.get("mediaType") or "external",
+                    })
 
     OUTPUT_FILE.write_text(
         json.dumps(items, ensure_ascii=False, indent=2) + "\n",

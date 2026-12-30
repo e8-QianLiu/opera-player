@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ext_0001",
+    "genre": "京剧",
+    "title": "铡美案（选段）",
+    "artist": "孟广禄",
+    "url": "https://tv.cctv.com/2021/02/17/VIDEj5o2iE6qddB8ZO7Oxozz210217.shtml",
+    "mediaType": "external",
+    "source": "央视网"
+  },
+  {
+    "id": "ext_0002",
+    "genre": "京剧",
+    "title": "探阴山（选段）",
+    "artist": "孟广禄",
+    "url": "https://tv.cctv.com/2025/11/18/VIDEiu2GpJNGdVtQ4HJWMMbJ251118.shtml",
+    "mediaType": "external",
+    "source": "央视网"
+  },
+  {
+    "id": "ext_0003",
+    "genre": "京剧",
+    "title": "将相和（选段）",
+    "artist": "谭元寿、孟广禄",
+    "url": "https://tv.cctv.com/2021/09/28/VIDEsW6jnK0iObgOGy6AZfwe210928.shtml",
+    "mediaType": "external",
+    "source": "央视网"
+  },
+  {
+    "id": "ext_0004",
+    "genre": "京剧",
+    "title": "郑和下西洋（选段）",
+    "artist": "孟广禄",
+    "url": "https://tv.cctv.com/2020/08/26/VIDEFCW5NzrnK4KOOlDcgUu6200826.shtml",
+    "mediaType": "external",
+    "source": "央视网"
+  },
+  {
+    "id": "ext_0005",
+    "genre": "京剧",
+    "title": "赤桑镇（现场版）",
+    "artist": "孟广禄、吕昕",
+    "url": "https://www.bilibili.com/video/BV1Mvs3zxEJ3/",
+    "mediaType": "external",
+    "source": "B站"
+  },
+  {
+    "id": "ext_0006",
+    "genre": "京剧",
+    "title": "遇皇后（选段）",
+    "artist": "兰文云、孟广禄",
+    "url": "https://www.bilibili.com/video/BV1LB4y1J7Pu/",
+    "mediaType": "external",
+    "source": "B站"
+  },
+  {
+    "id": "ext_0007",
+    "genre": "京剧",
+    "title": "罗成叫关",
+    "artist": "叶少兰",
+    "url": "https://tv.cctv.com/2017/12/02/VIDE9ND71bBKPRCLgh9b8oxC171202.shtml",
+    "mediaType": "external",
+    "source": "央视网"
+  },
+  {
+    "id": "ext_0008",
+    "genre": "京剧",
+    "title": "壮别",
+    "artist": "方荣翔、叶少兰",
+    "url": "https://tv.cctv.com/2021/10/05/VIDEEGfKEoJMmwJB4bTReuvq211005.shtml",
+    "mediaType": "external",
+    "source": "央视网"
+  }
+]

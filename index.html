@@ -348,6 +348,67 @@
       color: #ffffff;
       border: 1px solid rgba(253, 230, 138, 0.55);
     }
+    .external-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+      padding: 0.12rem 0.48rem;
+      border-radius: 0.42rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+      vertical-align: 0.08em;
+      background: rgba(217, 155, 38, 0.14);
+      color: #8a5300;
+      border: 1px solid rgba(217, 155, 38, 0.45);
+    }
+    @media (prefers-color-scheme: dark) {
+      .external-badge {
+        background: rgba(245, 158, 11, 0.18);
+        color: #fcd34d;
+        border-color: rgba(245, 158, 11, 0.45);
+      }
+    }
+    .external-badge-active {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: 1px solid rgba(253, 230, 138, 0.55);
+    }
+    .external-card {
+      border-radius: 0.9rem;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .external-card-tip {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--secondary-foreground);
+    }
+    .external-open-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 0.85rem;
+      background: linear-gradient(135deg, #a81c1c, #7f1313);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(168, 28, 28, 0.25);
+      transition: transform 0.12s ease;
+    }
+    .external-open-btn:active {
+      transform: scale(0.98);
+    }
     #videoPlayer {
       max-height: 210px;
       object-fit: contain;
@@ -462,6 +523,7 @@
             <div class="flex flex-wrap items-center gap-1.5 mt-1">
               <span id="nowGenreBadge" style="flex:none;white-space:nowrap;width:fit-content" class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold">未选择</span>
               <span id="nowVideoBadge" class="hidden video-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.2l4 2.4V7.8l-4 2.4V7a2 2 0 0 0-2-2H4z"/></svg>视频</span>
+              <span id="nowExternalBadge" class="hidden external-badge">🔗 外链</span>
               <span id="resumeBadge" style="flex:none;white-space:nowrap;width:fit-content" class="hidden px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--primary)] text-xs font-semibold"></span>
             </div>
           </div>
@@ -485,6 +547,20 @@
         <div id="videoHiddenBanner" class="hidden py-4 px-4 text-center bg-[var(--secondary)] text-[var(--secondary-foreground)]">
           <div class="text-lg font-bold">📻 已隐藏视频画面 · 仅听声音</div>
         </div>
+      </div>
+
+      <!-- 外链节目直达卡片（央视网 / B站等外链时显示） -->
+      <div id="externalWrapper" class="hidden external-card">
+        <div id="externalTipText" class="external-card-tip">本段为外链节目，点击下方按钮前往原平台观看。</div>
+        <a
+          id="externalOpenBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="external-open-btn"
+        >
+          🔗 前往观看 ↗
+        </a>
       </div>
 
       <!-- 超大主控按钮 -->
@@ -628,13 +704,13 @@
         </label>
       </div>
 
-      <!-- 方式二：添加单条网络直链 -->
+      <!-- 方式二：添加网络直链或外链网页 -->
       <div class="space-y-2 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-        <div class="font-bold text-base">方式二：添加网络视频/音频直链</div>
+        <div class="font-bold text-base">方式二：添加网络直链或央视网/B站外链</div>
         <p class="text-sm text-[var(--muted-foreground)]">
-          适合把文件放在自家 NAS、网盘直链或静态空间后填入地址。
+          支持 .mp4/.mp3 直链，也支持直接粘贴央视网、B站等节目网页链接（点开后跳转观看）。
         </p>
-        <input id="addTitle" type="text" placeholder="剧目名称（如：女驸马 选段）" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base" />
+        <input id="addTitle" type="text" placeholder="剧目名称（如：铡美案 选段）" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base" />
         <div class="grid grid-cols-2 gap-2">
           <input id="addArtist" type="text" placeholder="名家/剧团（选填）" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base" />
           <select id="addGenre" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base">
@@ -649,7 +725,7 @@
             <option value="其他戏曲">其他戏曲</option>
           </select>
         </div>
-        <input id="addUrl" type="url" placeholder="视频/音频链接（https://...mp4 或 .mp3）" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base" />
+        <input id="addUrl" type="url" placeholder="播放直链或网页链接（https://...）" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-base" />
         <button id="addUrlBtn" type="button" class="w-full py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold">
           + 加入片单
         </button>
@@ -701,11 +777,15 @@
     const listCount = document.getElementById('listCount');
     const audioWrapper = document.getElementById('audioWrapper');
     const videoWrapper = document.getElementById('videoWrapper');
+    const externalWrapper = document.getElementById('externalWrapper');
+    const externalTipText = document.getElementById('externalTipText');
+    const externalOpenBtn = document.getElementById('externalOpenBtn');
     const videoPlayer = document.getElementById('videoPlayer');
     const audioPlayer = document.getElementById('audioPlayer');
     const videoHiddenBanner = document.getElementById('videoHiddenBanner');
     const nowGenreBadge = document.getElementById('nowGenreBadge');
     const nowVideoBadge = document.getElementById('nowVideoBadge');
+    const nowExternalBadge = document.getElementById('nowExternalBadge');
     const resumeBadge = document.getElementById('resumeBadge');
     const nowTitle = document.getElementById('nowTitle');
     const nowArtist = document.getElementById('nowArtist');
@@ -729,8 +809,30 @@
     const exportJsonBtn = document.getElementById('exportJsonBtn');
     const resetDemoBtn = document.getElementById('resetDemoBtn');
 
+    function isDirectMediaUrl(url) {
+      const clean = (url || '').toLowerCase().split('?')[0].split('#')[0];
+      return /\.(mp3|m4a|aac|ogg|wav|flac|opus|mp4|webm|mkv|mov|m3u8)$/.test(clean) || clean.startsWith('blob:');
+    }
+
+    function isExternalItem(item) {
+      if (!item || !item.url) return false;
+      if (item.mediaType === 'external') return true;
+      if (item.mediaType === 'audio' || item.mediaType === 'video') return false;
+      return /^https?:\/\//i.test(item.url) && !isDirectMediaUrl(item.url);
+    }
+
+    function getExternalSourceLabel(item) {
+      if (item && item.source) return item.source;
+      const url = (item && item.url || '').toLowerCase();
+      if (url.includes('cctv.com')) return '央视网';
+      if (url.includes('bilibili.com') || url.includes('b23.tv')) return 'B站';
+      if (url.includes('youtube.com') || url.includes('youtu.be')) return 'YouTube';
+      return '外部平台';
+    }
+
     function isAudioItem(item) {
       if (!item) return false;
+      if (isExternalItem(item)) return false;
       if (item.mediaType === 'audio') return true;
       if (item.mediaType === 'video') return false;
       const url = (item.url || '').toLowerCase().split('?')[0];
@@ -744,6 +846,13 @@
       return span;
     }
 
+    function createExternalBadge(sourceLabel, isActive) {
+      const span = document.createElement('span');
+      span.className = isActive ? 'external-badge external-badge-active' : 'external-badge';
+      span.textContent = `🔗 ${sourceLabel || '外链'}`;
+      return span;
+    }
+
     function getActiveMedia() {
       return activeMediaType === 'audio' ? audioPlayer : videoPlayer;
     }
@@ -752,10 +861,12 @@
       if (activeMediaType === 'audio') {
         audioWrapper.classList.remove('hidden');
         videoWrapper.classList.add('hidden');
+        externalWrapper.classList.add('hidden');
         audioModeBtn.classList.add('hidden');
       } else if (activeMediaType === 'video') {
         audioWrapper.classList.add('hidden');
         videoWrapper.classList.remove('hidden');
+        externalWrapper.classList.add('hidden');
         audioModeBtn.classList.remove('hidden');
         if (audioOnly) {
           videoPlayer.classList.add('hidden');
@@ -766,9 +877,15 @@
           videoHiddenBanner.classList.add('hidden');
           audioModeBtn.textContent = '📻 只听声音';
         }
+      } else if (activeMediaType === 'external') {
+        audioWrapper.classList.add('hidden');
+        videoWrapper.classList.add('hidden');
+        externalWrapper.classList.remove('hidden');
+        audioModeBtn.classList.add('hidden');
       } else {
         audioWrapper.classList.add('hidden');
         videoWrapper.classList.add('hidden');
+        externalWrapper.classList.add('hidden');
         audioModeBtn.classList.add('hidden');
       }
     }
@@ -974,7 +1091,9 @@
 
       list.forEach((item, idx) => {
         const isPlaying = item.id === currentId;
-        const isVideo = Boolean(item.url) && !isAudioItem(item);
+        const isExternal = isExternalItem(item);
+        const isVideo = Boolean(item.url) && !isExternal && !isAudioItem(item);
+        const sourceLabel = isExternal ? getExternalSourceLabel(item) : '';
         const card = document.createElement('button');
         card.type = 'button';
         card.className = isPlaying
@@ -987,7 +1106,11 @@
         const titleEl = document.createElement('div');
         titleEl.className = 'text-xl font-bold leading-snug break-words';
         titleEl.appendChild(document.createTextNode(`${idx + 1}. ${item.title}`));
-        if (isVideo) {
+        if (isExternal) {
+          const badge = createExternalBadge(sourceLabel, isPlaying);
+          badge.style.marginLeft = '0.45rem';
+          titleEl.appendChild(badge);
+        } else if (isVideo) {
           const badge = createVideoBadge(isPlaying);
           badge.style.marginLeft = '0.45rem';
           titleEl.appendChild(badge);
@@ -996,7 +1119,7 @@
         const metaEl = document.createElement('div');
         metaEl.className = isPlaying ? 'text-base opacity-90 mt-1' : 'text-base text-[var(--muted-foreground)] mt-1';
         const genreLabel = normalizeGenre(item.genre);
-        const typeTag = item.url ? (isVideo ? '' : '纯音频·可息屏') : '';
+        const typeTag = item.url ? (isExternal ? `外链 · ${sourceLabel}` : (isVideo ? '' : '纯音频·可息屏')) : '';
         metaEl.textContent = [genreLabel, item.artist, typeTag].filter(Boolean).join(' · ');
 
         left.appendChild(titleEl);
@@ -1004,7 +1127,7 @@
 
         const right = document.createElement('div');
         right.className = 'text-2xl font-bold shrink-0';
-        right.textContent = isPlaying ? '🔊' : '▶';
+        right.textContent = isExternal ? '↗' : (isPlaying ? '🔊' : '▶');
 
         card.appendChild(left);
         card.appendChild(right);
@@ -1050,16 +1173,38 @@
       if (!item.url) {
         stopUnusedMedia('audio');
         stopUnusedMedia('video');
+        discBadge.classList.remove('playing');
         activeMediaType = 'none';
         updateMediaDisplay();
         nowVideoBadge.classList.add('hidden');
+        nowExternalBadge.classList.add('hidden');
         resumeBadge.classList.add('hidden');
         playPauseBtn.textContent = '▶ 播放';
         showNotice('这是示例条目，暂无内置片源。请点击右上角「⚙️ 家属添戏」，选择手机/电脑里的本地 MP4/MP3 戏曲文件，即可直接播放！');
         return;
       }
 
+      if (isExternalItem(item)) {
+        const sourceLabel = getExternalSourceLabel(item);
+        stopUnusedMedia('audio');
+        stopUnusedMedia('video');
+        discBadge.classList.remove('playing');
+        showNotice('');
+        activeMediaType = 'external';
+        nowVideoBadge.classList.add('hidden');
+        nowExternalBadge.textContent = `🔗 ${sourceLabel}`;
+        nowExternalBadge.classList.remove('hidden');
+        resumeBadge.classList.add('hidden');
+        externalTipText.textContent = `本段为【${sourceLabel}】外链节目，点击下方按钮前往原平台直接观看。`;
+        externalOpenBtn.href = item.url;
+        externalOpenBtn.textContent = `🔗 前往${sourceLabel}观看 ↗`;
+        updateMediaDisplay();
+        playPauseBtn.textContent = '↗ 打开观看';
+        return;
+      }
+
       showNotice('');
+      nowExternalBadge.classList.add('hidden');
       activeMediaType = isAudioItem(item) ? 'audio' : 'video';
       nowVideoBadge.classList.toggle('hidden', activeMediaType !== 'video');
       stopUnusedMedia(activeMediaType);
@@ -1095,12 +1240,23 @@
       }
     }
 
-    function playAdjacent(step) {
+    function playAdjacent(step, opts = {}) {
       const list = getFilteredItems();
       if (list.length === 0) return;
       const idx = list.findIndex(i => i.id === currentId);
-      const nextIdx = idx === -1 ? 0 : (idx + step + list.length) % list.length;
-      playItem(list[nextIdx].id, 0);
+      const start = idx === -1 ? (step >= 0 ? 0 : list.length - 1) : (idx + step + list.length) % list.length;
+      if (opts.skipExternal) {
+        for (let offset = 0; offset < list.length; offset++) {
+          const candidateIdx = (start + (step >= 0 ? offset : -offset) + list.length * 2) % list.length;
+          const candidate = list[candidateIdx];
+          if (candidate.url && !isExternalItem(candidate)) {
+            playItem(candidate.id, 0);
+            return;
+          }
+        }
+        return;
+      }
+      playItem(list[start].id, 0);
     }
 
     function saveLastPlayed(id, time) {
@@ -1116,7 +1272,7 @@
         const raw = localStorage.getItem(STORAGE_KEY_LAST);
         if (raw) {
           const { id, time } = JSON.parse(raw);
-          const found = items.find(i => i.id === id && i.url);
+          const found = items.find(i => i.id === id && i.url && !isExternalItem(i));
           if (found) {
             target = found;
             resumeTime = time || 0;
@@ -1125,7 +1281,7 @@
       } catch (e) {}
 
       if (!target) {
-        target = items.find(i => i.url) || items[0];
+        target = items.find(i => i.url && !isExternalItem(i)) || items.find(i => i.url) || items[0];
       }
       if (target) {
         playItem(target.id, resumeTime, { autoplay: false });
@@ -1159,7 +1315,7 @@
       });
       mediaEl.addEventListener('ended', () => {
         if (activeMediaType !== type) return;
-        playAdjacent(1);
+        playAdjacent(1, { skipExternal: true });
       });
     });
 
@@ -1168,6 +1324,12 @@
       if (!currentId) {
         const list = getFilteredItems();
         if (list.length > 0) playItem(list[0].id, 0);
+        return;
+      }
+      if (activeMediaType === 'external') {
+        if (externalOpenBtn.href && externalOpenBtn.href !== '#') {
+          window.open(externalOpenBtn.href, '_blank', 'noopener,noreferrer');
+        }
         return;
       }
       const media = getActiveMedia();
@@ -1186,10 +1348,12 @@
     nextBtn.onclick = () => playAdjacent(1);
 
     rewindBtn.onclick = () => {
+      if (activeMediaType !== 'audio' && activeMediaType !== 'video') return;
       const media = getActiveMedia();
       if (media.src) media.currentTime = Math.max(0, media.currentTime - 15);
     };
     forwardBtn.onclick = () => {
+      if (activeMediaType !== 'audio' && activeMediaType !== 'video') return;
       const media = getActiveMedia();
       if (media.src) media.currentTime = Math.min(media.duration || 0, media.currentTime + 15);
     };
@@ -1310,12 +1474,14 @@
       if (items.every(i => i.isDemo)) {
         items = [];
       }
+      const isExt = /^https?:\/\//i.test(url) && !isDirectMediaUrl(url);
       const newItem = {
         id: `url_${Date.now()}`,
         genre,
         title,
-        artist: artist || '自建片源',
-        url
+        artist: artist || (isExt ? '外链名家' : '自建片源'),
+        url,
+        ...(isExt ? { mediaType: 'external', source: getExternalSourceLabel({ url }) } : {})
       };
       items = [newItem, ...items];
       saveItems();
