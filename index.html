@@ -224,17 +224,19 @@
       top: 0.45rem;
       z-index: 30;
       border-top: 3px solid var(--primary);
-      border-color: rgba(194, 130, 10, 0.35);
+      border-color: rgba(194, 130, 10, 0.45);
       border-top-color: var(--primary);
-      background: linear-gradient(180deg, #fffdf9 0%, #faf3e8 100%);
-      box-shadow: 0 10px 28px -8px rgba(120, 32, 18, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      background: rgba(255, 251, 244, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 -14px 20px 8px var(--background), 0 16px 36px -6px rgba(60, 20, 10, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
     @media (prefers-color-scheme: dark) {
       .sticky-player {
-        background: linear-gradient(180deg, #271a16 0%, #1b1310 100%);
-        border-color: rgba(245, 158, 11, 0.28);
-        border-top-color: #d93829;
-        box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 158, 11, 0.10);
+        background: linear-gradient(180deg, rgba(44, 29, 24, 0.94) 0%, rgba(28, 19, 16, 0.96) 100%);
+        border-color: rgba(245, 158, 11, 0.42);
+        border-top-color: #e03e2d;
+        box-shadow: 0 -14px 22px 10px rgba(18, 14, 12, 0.92), 0 20px 42px -4px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(245, 158, 11, 0.16);
       }
     }
 
@@ -417,12 +419,14 @@
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(168, 28, 28, 0.35);
       border: 1px solid rgba(253, 230, 138, 0.3);
+      white-space: nowrap;
     }
     .btn-ctrl-side {
       background: var(--secondary);
       color: var(--secondary-foreground);
       border: 1px solid var(--border);
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      white-space: nowrap;
     }
 
     .category-strip {
@@ -718,7 +722,7 @@
       </div>
 
       <!-- 超大主控按钮 -->
-      <div class="grid grid-cols-3 gap-2">
+      <div id="mainCtrlRow" class="grid grid-cols-3 gap-2">
         <button
           id="prevBtn"
           type="button"
@@ -823,7 +827,7 @@
   </div>
 
   <!-- 家属管理弹窗（导入本地文件 / 编辑片单） -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+  <div id="adminModal" style="backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
         <h3 class="text-xl font-bold">家属管理 · 添加戏曲</h3>
@@ -1012,6 +1016,16 @@
     }
 
     function updateMediaDisplay() {
+      const mainCtrlRow = document.getElementById('mainCtrlRow');
+      const isExt = activeMediaType === 'external';
+      if (mainCtrlRow) {
+        mainCtrlRow.classList.toggle('grid-cols-2', isExt);
+        mainCtrlRow.classList.toggle('grid-cols-3', !isExt);
+      }
+      playPauseBtn.classList.toggle('hidden', isExt);
+      rewindBtn.classList.toggle('hidden', isExt);
+      forwardBtn.classList.toggle('hidden', isExt);
+
       if (activeMediaType === 'audio') {
         audioWrapper.classList.remove('hidden');
         videoWrapper.classList.add('hidden');
@@ -1031,7 +1045,7 @@
           videoHiddenBanner.classList.add('hidden');
           audioModeBtn.textContent = '📻 只听声音';
         }
-      } else if (activeMediaType === 'external') {
+      } else if (isExt) {
         audioWrapper.classList.add('hidden');
         videoWrapper.classList.add('hidden');
         externalWrapper.classList.remove('hidden');
