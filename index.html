@@ -451,6 +451,19 @@
     .mode-bar.has-expand {
       grid-template-columns: 2fr 2fr 1.2fr;
     }
+    /* ===== 迷你播放条：滚动浏览列表时收起 ===== */
+    .mini-play-btn { display: none; flex-shrink: 0; width: 2.5rem; height: 2.5rem; border-radius: 9999px; border: 1px solid rgba(253,230,138,0.35); background: linear-gradient(180deg,#c82323,#9b1616); color: #fff; font-size: 1.05rem; font-weight: 800; align-items: center; justify-content: center; }
+    body, .sticky-player { overflow-anchor: none; }
+    .sticky-player.mini { padding: 0.35rem 0.6rem; border-radius: 1rem; cursor: pointer; }
+    .sticky-player.mini > :not(:first-child) { display: none !important; }
+    .sticky-player.mini .turntable-wrap { width: 2.6rem; height: 2.6rem; border-radius: 9999px; border: none; background: transparent; }
+    .sticky-player.mini .vinyl-disc { width: 2.3rem; height: 2.3rem; border-width: 1.5px; }
+    .sticky-player.mini .vinyl-disc svg { width: 100%; height: 100%; }
+    .sticky-player.mini .tonearm, .sticky-player.mini .play-status-pill, .sticky-player.mini .now-badges { display: none !important; }
+    .sticky-player.mini #nowTitle { font-size: 1rem; line-height: 1.25; margin: 0; }
+    .sticky-player.mini #nowArtist { font-size: 0.8rem; margin: 0; line-height: 1.2; }
+    .sticky-player.mini .mini-play-btn { display: inline-flex; }
+    .sticky-player.mini > div:first-child { align-items: center; }
     /* ===== 多机型适配 ===== */
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); overflow-x: hidden; }
@@ -699,7 +712,7 @@
               <span id="playStatusPill" class="play-status-pill">● 待播</span>
             </div>
             <p id="nowArtist" class="text-base text-[var(--muted-foreground)] truncate mt-0.5"></p>
-            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+            <div class="flex flex-wrap items-center gap-1.5 mt-1 now-badges">
               <span id="nowGenreBadge" style="flex:none;white-space:nowrap;width:fit-content" class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold">未选择</span>
               <span id="nowVideoBadge" class="hidden video-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.2l4 2.4V7.8l-4 2.4V7a2 2 0 0 0-2-2H4z"/></svg>视频</span>
               <span id="nowExternalBadge" class="hidden external-badge">🔗 外链</span>
@@ -707,6 +720,7 @@
             </div>
           </div>
         </div>
+        <button id="miniPlayBtn" type="button" class="mini-play-btn" aria-label="播放/暂停">▶</button>
       </div>
 
       <!-- 纯音频播放器（仅音频时显示自定义暗红鎏金进度条，原生 audio 后台负责息屏连播） -->
@@ -1945,6 +1959,34 @@
     renderPlaylist();
     selectInitialItem();
     loadRemotePlaylist(false);
-  </script>
+  
+    // ===== 迷你播放条：列表滚动时播放器收成一行，点击展开 =====
+    (function () {
+      const ps = document.getElementById('playerSection');
+      const mb = document.getElementById('miniPlayBtn');
+      const anchor = document.querySelector('section[aria-label="选择分类方式"]');
+      if (!ps || !mb || !anchor) return;
+      let expanded = false, expandY = 0, lockUntil = 0;
+      const syncBtn = () => { mb.textContent = (playPauseBtn.textContent || '▶').trim().charAt(0); };
+      syncBtn();
+      new MutationObserver(syncBtn).observe(playPauseBtn, { childList: true, characterData: true, subtree: true });
+      mb.addEventListener('click', (e) => { e.stopPropagation(); playPauseBtn.click(); });
+      ps.addEventListener('click', () => {
+        if (ps.classList.contains('mini')) { expanded = true; lockUntil = Date.now() + 700; expandY = window.scrollY; update(); setTimeout(() => { expandY = window.scrollY; }, 720); }
+      });
+      function update() {
+        const away = anchor.getBoundingClientRect().bottom < 0;
+        if (!away) expanded = false;
+        if (expanded && Math.abs(window.scrollY - expandY) > 120) expanded = false;
+        ps.classList.toggle('mini', away && !expanded);
+      }
+      let tick = false;
+      window.addEventListener('scroll', () => {
+        if (tick || Date.now() < lockUntil) return; tick = true;
+        requestAnimationFrame(() => { tick = false; update(); });
+      }, { passive: true });
+      update();
+    })();
+</script>
 </body>
 </html>
