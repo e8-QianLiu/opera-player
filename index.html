@@ -4,7 +4,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" href="logo.jpg">
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="description" content="经典京剧名家名段在线听:谭鑫培等珍贵老唱片,按剧种、名家分类,支持息屏连播、定时关闭与断点续听。" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="梨园戏韵" />
@@ -451,6 +451,31 @@
     .mode-bar.has-expand {
       grid-template-columns: 2fr 2fr 1.2fr;
     }
+    /* ===== 多机型适配 ===== */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); overflow-x: hidden; }
+    .opera-header { flex-wrap: wrap; }
+    .header-title-wrap { flex: 1 1 9rem; min-width: 0; }
+    .audio-range { min-width: 0; flex: 1 1 0; width: 100%; }
+    .audio-time { flex-shrink: 0; min-width: 0; }
+    .mode-bar.has-expand { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; }
+    .mode-bar > #toggleExpandBtn { overflow: visible; text-overflow: clip; }
+    .header-btns { margin-left: auto; }
+    .header-glass-btn { white-space: nowrap; }
+    .mode-bar > button { white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .mode-ico { flex-shrink: 0; vertical-align: middle; opacity: 1; }
+    #mainCtrlRow { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr); }
+    #mainCtrlRow > button { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-left: 0.25rem; padding-right: 0.25rem; font-size: clamp(0.82rem, 4vw, 1.1rem); }
+    #mainCtrlRow.grid-cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    @media (max-width: 380px) {
+      .opera-header { padding: 0.75rem 0.8rem; }
+      .mode-bar > button { padding-left: 0.4rem; padding-right: 0.4rem; font-size: 0.9rem; }
+      .mode-ico { margin-right: 0.2rem; width: 1.2rem; height: 1.2rem; }
+      .aux-grid > button:not(.hidden) { font-size: 0.85rem; }
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .sticky-player { background: var(--card) !important; }
+    }
     .flex-1 { flex: 1 1 0%; }
     .gap-1\.5 { gap: 0.375rem; }
     .gap-2\.5 { gap: 0.625rem; }
@@ -585,7 +610,7 @@
 
     <!-- 顶部栏：梨园戏韵 + 刷新 + 添戏 -->
     <header class="opera-header flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
+      <div class="flex items-center gap-2.5 min-w-0 header-title-wrap">
         <div class="lianpu-badge" style="width: 2.5rem; height: 2.5rem;" aria-hidden="true"><img src="logo.jpg" alt="">
         </div>
         <div class="min-w-0">
@@ -593,7 +618,7 @@
           <p class="opera-subtitle truncate" style="font-size: 0.85rem;">名家经典 · 息屏连播</p>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 shrink-0 header-btns">
         <button
           id="refreshBtn"
           type="button"
